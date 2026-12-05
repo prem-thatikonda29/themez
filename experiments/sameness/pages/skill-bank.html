@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore first-home loans with a community credit union that helps you understand your options.">
+  <title>First-home loans | Common Ground Credit Union</title>
+  <!-- Reading this as: a first-home loan landing page for prospective buyers, with a reassuring, approachable language, leaning toward a native CSS trust-first aesthetic. -->
+  <!-- Design variance: 4. Motion intensity: 2. Visual density: 4. -->
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f5f6f2;
+      --surface: #e8eee9;
+      --surface-2: #dce8df;
+      --ink: #172c23;
+      --muted: #465a4f;
+      --accent: #245f43;
+      --accent-text: #f7faf7;
+      --line: #b9c9bd;
+      --focus: #a34c20;
+      --radius: 4px;
+      --max: 1260px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #17231d;
+        --surface: #22362a;
+        --surface-2: #2c4434;
+        --ink: #edf4ed;
+        --muted: #c5d3c6;
+        --accent: #b4d7b7;
+        --accent-text: #14291a;
+        --line: #536c59;
+        --focus: #ffc192;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+    .skip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 10;
+      padding: 10px 14px;
+      color: var(--accent-text);
+      background: var(--accent);
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: translateY(0); }
+    .header { border-bottom: 1px solid var(--line); }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.09em;
+      border-radius: 50%;
+    }
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .nav-links a:not(.button) { text-decoration: none; }
+    .nav-links a:not(.button):hover, .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      min-height: 50px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    .button:hover { opacity: .88; }
+    .button:active { transform: translateY(1px); }
+    .button span { font-size: 19px; line-height: 1; }
+    .nav .button { min-height: 42px; padding: 9px 16px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      min-height: min(620px, calc(100dvh - 76px));
+      padding-top: 28px;
+      padding-bottom: 28px;
+      gap: 5%;
+    }
+    .hero-copy {
+      align-self: center;
+      padding: 38px 0 46px;
+      max-width: 620px;
+    }
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 11.5ch;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 5.2vw, 70px);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+      font-weight: 720;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 42ch;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.55;
+    }
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+    .intro {
+      background: var(--surface);
+      padding: 58px 0;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: clamp(28px, 5vw, 80px);
+      align-items: start;
+    }
+    h2 {
+      font-size: clamp(32px, 3.7vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+      font-weight: 700;
+    }
+    .intro h2 { margin-bottom: 0; max-width: 12ch; }
+    .intro h3, .steps h3 { font-size: 19px; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 10px; }
+    .intro p, .steps p, .questions p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 0;
+    }
+    .section { padding: 96px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 46px; }
+    .section-heading h2 { margin-bottom: 16px; }
+    .section-heading p { color: var(--muted); max-width: 58ch; margin-bottom: 0; }
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 36px;
+    }
+    .step { border-top: 2px solid var(--accent); padding-top: 23px; }
+    .step-number {
+      display: block;
+      margin-bottom: 30px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 470px;
+      background: var(--surface);
+    }
+    .support img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+    .support-copy {
+      align-self: center;
+      padding: clamp(40px, 6vw, 86px);
+    }
+    .support-copy h2 { max-width: 13ch; margin-bottom: 20px; }
+    .support-copy p { color: var(--muted); max-width: 44ch; margin-bottom: 26px; }
+    .text-link { display: inline-block; color: var(--accent); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .questions { max-width: 830px; }
+    .questions h2 { margin-bottom: 30px; }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 21px 34px 21px 0;
+      position: relative;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 2px; top: 17px; font-size: 25px; font-weight: 400; color: var(--accent); }
+    details[open] summary::after { content: "-"; }
+    details p { max-width: 65ch; padding: 0 0 22px; }
+    .contact {
+      padding: 70px 0;
+      background: var(--surface-2);
+    }
+    .contact-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+    }
+    .contact h2 { margin-bottom: 12px; }
+    .contact p { margin-bottom: 0; color: var(--muted); }
+    footer { padding: 44px 0 32px; }
+    .footer-top { display: flex; justify-content: space-between; gap: 30px; align-items: start; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; font-weight: 650; }
+    .footer-links a { text-underline-offset: 4px; }
+    .fine-print {
+      max-width: 85ch;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 38px 0 0;
+    }
+    @media (max-width: 767px) {
+      .wrap { width: min(calc(100% - 36px), var(--max)); }
+      .nav { min-height: 68px; gap: 12px; }
+      .brand { font-size: 15px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.button) { display: none; }
+      .nav .button { font-size: 12px; padding: 8px 11px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; gap: 0; padding-top: 0; padding-bottom: 18px; }
+      .hero-copy { padding: 46px 0 36px; }
+      h1 { font-size: clamp(41px, 10vw, 58px); }
+      .hero-image { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+      .intro { padding: 50px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 30px; }
+      .intro h2 { max-width: 17ch; }
+      .section { padding: 68px 0; }
+      .steps { grid-template-columns: 1fr; gap: 30px; }
+      .step-number { margin-bottom: 14px; }
+      .support { grid-template-columns: 1fr; }
+      .support img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+      .support-copy { padding: 40px 24px 48px; }
+      .contact-inner, .footer-top { flex-direction: column; align-items: flex-start; }
+      .footer-links { gap: 16px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Common Ground Credit Union home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>common ground<br>credit union</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#questions">Common questions</a>
+        <a class="button" href="#contact">Talk to us <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">First-home loans</p>
+        <h1 id="hero-title">A place to call your own.</h1>
+        <p>Buying your first home is a big step. We'll help you understand the loan that gets you there.</p>
+        <a class="button" href="#how-it-works">Explore your options <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="hero-image" src="https://picsum.photos/seed/first-home-neighborhood/1000/1000" alt="A view of a neighborhood" width="1000" height="1000" fetchpriority="high">
+    </section>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="wrap intro-grid">
+        <h2 id="intro-title">A little more guidance goes a long way.</h2>
+        <div>
+          <h3>People you can talk to</h3>
+          <p>Bring your questions, whether you're ready to buy or just starting to look.</p>
+        </div>
+        <div>
+          <h3>Options explained clearly</h3>
+          <p>We'll walk through down payments, monthly costs, and the choices that may fit your situation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how-it-works" aria-labelledby="steps-title">
+      <div class="section-heading">
+        <h2 id="steps-title">Start with what you know.</h2>
+        <p>You don't need to have everything figured out. We'll help you take the next step at your own pace.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number" aria-hidden="true">01</span>
+          <h3>Talk about your plans</h3>
+          <p>Tell us what home means to you and where you are in your search.</p>
+        </article>
+        <article class="step">
+          <span class="step-number" aria-hidden="true">02</span>
+          <h3>Understand your options</h3>
+          <p>Review potential loan choices and the costs to consider before you apply.</p>
+        </article>
+        <article class="step">
+          <span class="step-number" aria-hidden="true">03</span>
+          <h3>Move forward with support</h3>
+          <p>When you're ready, we'll explain the application and the documents you'll need.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="support-title">
+      <div class="support">
+        <img src="https://picsum.photos/seed/home-keys-community/1000/800" alt="A welcoming place to gather" width="1000" height="800" loading="lazy">
+        <div class="support-copy">
+          <h2 id="support-title">Good questions belong here.</h2>
+          <p>Not sure how much to save or what preapproval means? A conversation is a good place to start.</p>
+          <a class="text-link" href="#questions">Read common questions →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <div class="questions">
+        <h2 id="questions-title">A few things you may be wondering.</h2>
+        <details>
+          <summary>Do I need a down payment?</summary>
+          <p>Down payment requirements vary by loan. We can help you explore available options and understand how your down payment affects your costs.</p>
+        </details>
+        <details>
+          <summary>What is mortgage preapproval?</summary>
+          <p>Preapproval is a lender's preliminary review of your finances to estimate what you may be able to borrow. It is not a guarantee of a final loan.</p>
+        </details>
+        <details>
+          <summary>What costs should I plan for?</summary>
+          <p>Along with your down payment, consider closing costs, property taxes, insurance, maintenance, and any applicable association fees.</p>
+        </details>
+        <details>
+          <summary>Do I need to be a member to apply?</summary>
+          <p>Membership requirements depend on the credit union and loan. Ask us about eligibility before you apply.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div>
+          <h2 id="contact-title">Let's talk about home.</h2>
+          <p>Bring your questions. We'll help you find a place to begin.</p>
+        </div>
+        <a class="button" href="mailto:hello@example.com?subject=First-home%20loan%20question">Talk to us <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>common ground<br>credit union</span>
+        </a>
+        <div class="footer-links">
+          <a href="#how-it-works">How it works</a>
+          <a href="#questions">Common questions</a>
+          <a href="#contact">Talk to us</a>
+        </div>
+      </div>
+      <p class="fine-print">This page is a fictional design example. Loan availability, eligibility, rates, terms, and membership requirements are subject to lender review and applicable conditions. The contact address is a placeholder.</p>
+    </div>
+  </footer>
+</body>
+</html>

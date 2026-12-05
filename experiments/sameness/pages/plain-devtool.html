@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the queries slowing down your database with Traceback, the command-line query profiler.">
+  <title>Traceback — Find the query holding you back</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0d100f;--panel:#151a17;--line:#2b332d;--text:#eef1e9;--muted:#9aa69a;--green:#bcf273;--mono:"IBM Plex Mono",monospace;--sans:"DM Sans",sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.06em}
+    .brand-mark{width:27px;height:27px;border:1px solid var(--green);border-radius:7px;display:grid;place-items:center;color:var(--green);font:600 15px var(--mono)}
+    .nav-links{display:flex;align-items:center;gap:34px;color:#bbc4b9;font-size:14px}
+    .nav-links a:hover,.footer a:hover{color:var(--green)}
+    .nav-cta{border:1px solid #586653;border-radius:7px;padding:11px 16px;color:var(--text)!important}
+    .hero{padding:100px 0 98px;display:grid;grid-template-columns:1fr 1.04fr;gap:65px;align-items:center}
+    .eyebrow,.section-label{font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #36462f;background:#182016;border-radius:100px;padding:8px 12px}
+    .dot{height:7px;width:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #baf272}
+    h1{font-size:clamp(48px,5.3vw,72px);line-height:1.04;letter-spacing:-.065em;margin:25px 0 23px;max-width:600px;font-weight:600}
+    h1 span{color:var(--green)}
+    .hero-copy{color:#aab5a9;font-size:17px;line-height:1.7;max-width:475px;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:31px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;padding:0 19px;border-radius:6px;font-size:14px;font-weight:700}
+    .btn-primary{background:var(--green);color:#182313}
+    .btn-primary:hover{background:#d0ff91}
+    .btn-secondary{border:1px solid #424d42;color:#e7ede4}
+    .btn-secondary:hover{border-color:#9baa96}
+    .install-note{font:12px var(--mono);color:#7f8c80;margin-top:25px}
+    .install-note span{color:var(--green);margin-right:8px}
+    .terminal{background:#111612;border:1px solid #3a4739;border-radius:10px;overflow:hidden;box-shadow:0 25px 80px #0007,0 0 80px #b5ef6210;position:relative}
+    .terminal:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff05,transparent 45%)}
+    .term-top{height:46px;border-bottom:1px solid #303a30;display:flex;align-items:center;padding:0 17px;gap:7px}
+    .term-top i{width:8px;height:8px;background:#526051;border-radius:50%}
+    .term-top i:first-child{background:#db806b}.term-top i:nth-child(2){background:#d7b46b}.term-top i:nth-child(3){background:#8abb7c}
+    .term-title{margin:auto;color:#7e8c7d;font:11px var(--mono);padding-right:43px}
+    .term-body{padding:25px 24px 28px;font:12px/1.8 var(--mono);color:#a5b2a1;overflow-x:auto}
+    .term-body pre{font:inherit;margin:0;min-width:455px}
+    .prompt,.lime{color:var(--green)}.white{color:#eff4e9}.dim{color:#6f8070}.amber{color:#e9bd78}
+    .term-divider{height:1px;background:#303b30;margin:19px 0}
+    .term-footer{display:flex;align-items:center;justify-content:space-between;color:#829081;font-size:11px;gap:12px;min-width:455px}
+    .term-footer strong{color:var(--green);font-weight:500}
+    .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+    .trust-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .trust-label{color:#788779;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .trust-items{display:flex;gap:38px;color:#a6b2a5;font:12px var(--mono)}
+    .trust-items span:before{content:"✓";color:var(--green);margin-right:9px}
+    .features{padding:110px 0 105px}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:48px}
+    h2{font-size:clamp(34px,4vw,48px);line-height:1.12;letter-spacing:-.055em;font-weight:600;margin:15px 0 0}
+    .section-heading p{max-width:370px;color:var(--muted);line-height:1.7;font-size:15px;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+    .feature{padding:32px 29px 36px;min-height:220px;background:#121713}
+    .feature+.feature{border-left:1px solid var(--line)}
+    .feature-icon{width:39px;height:39px;display:grid;place-items:center;color:var(--green);border:1px solid #40533a;border-radius:7px;font:16px var(--mono);margin-bottom:28px}
+    .feature h3{font-size:17px;letter-spacing:-.02em;margin:0 0 10px}
+    .feature p{font-size:14px;color:var(--muted);line-height:1.65;margin:0;max-width:290px}
+    .bottom{border:1px solid #3b4d35;background:#182016;border-radius:9px;padding:42px 45px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .bottom h2{font-size:32px;margin:0 0 9px}
+    .bottom p{color:#a9b9a4;font-size:14px;margin:0;line-height:1.6}
+    .bottom .btn{white-space:nowrap}
+    .footer{padding:55px 0 35px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#7f8d7e;font-size:12px}
+    .footer-left{display:flex;align-items:center;gap:20px}
+    .footer .brand{font-size:16px;color:#d9e1d6}
+    .footer .brand-mark{width:23px;height:23px;font-size:12px}
+    .footer-links{display:flex;gap:22px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:45px;padding:75px 0}.hero-copy{max-width:600px}.terminal{max-width:650px}.trust-inner{align-items:flex-start;flex-direction:column}.trust-items{flex-wrap:wrap;gap:15px 25px}.features{padding:80px 0}.section-heading{align-items:start;flex-direction:column}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}.feature+.feature{border-left:0;border-top:1px solid var(--line)}.feature-icon{margin-bottom:18px}}
+    @media(max-width:550px){.wrap{width:calc(100% - 36px)}.nav{height:70px}.nav-links a:not(.nav-cta){display:none}.nav-links{gap:0}.nav-cta{padding:9px 12px}.hero{padding:65px 0}.hero h1{font-size:48px}.term-body{padding:20px 16px;font-size:11px}.bottom{padding:30px 25px;align-items:flex-start;flex-direction:column}.bottom h2{font-size:28px}.footer,.footer-left{align-items:flex-start;flex-direction:column}.footer-left{gap:12px}.footer{padding-top:40px}.trust-items{flex-direction:column;gap:10px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#" aria-label="Traceback home"><span class="brand-mark">›_</span>traceback</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="nav-cta" href="#get-started">Get started <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="how-it-works">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Your database, in focus</div>
+          <h1>Find the query <span>holding you back.</span></h1>
+          <p class="hero-copy">Slow app? Start with the database. Traceback surfaces expensive queries right from your terminal, so you can spend less time guessing and more time shipping.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#get-started">Get started <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#features">Explore features <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="install-note"><span>$</span> brew install traceback-cli</p>
+        </div>
+
+        <div class="terminal" aria-label="Example Traceback command output">
+          <div class="term-top"><i></i><i></i><i></i><span class="term-title">traceback — terminal</span></div>
+          <div class="term-body">
+<pre><span class="prompt">❯</span> <span class="white">traceback inspect --last 1h</span>
+
+<span class="dim">  Connecting to production... done</span>
+<span class="dim">  Analyzing query performance... done</span>
+
+  <span class="white">SLOWEST QUERIES</span> <span class="dim">· last 60 minutes</span>
+  <span class="dim">────────────────────────────────────────────</span>
+  <span class="dim">#</span>   <span class="dim">QUERY</span>                     <span class="dim">AVG</span>      <span class="dim">CALLS</span>
+  <span class="amber">1</span>   <span class="white">SELECT * FROM orders...</span>   <span class="amber">842ms</span>    2,481
+  2   SELECT * FROM users...    316ms      926
+  3   UPDATE inventory SET...   184ms      712
+
+  <span class="dim">────────────────────────────────────────────</span>
+  <span class="lime">↳</span> <span class="white">Potential missing index</span>
+    <span class="dim">orders.customer_id is used in 2,481 scans.</span></pre>
+            <div class="term-divider"></div>
+            <div class="term-footer"><span>Analysis complete in 1.2s</span><strong>3 queries found</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust">
+        <div class="trust-inner">
+          <span class="trust-label">Built for your workflow</span>
+          <div class="trust-items"><span>PostgreSQL &amp; MySQL</span><span>Read-only by default</span><span>No dashboard required</span></div>
+        </div>
+      </div>
+
+      <section class="features" id="features">
+        <div class="section-heading">
+          <div><span class="section-label">Less searching. More solving.</span><h2>The signal, minus the noise.</h2></div>
+          <p>Everything you need to understand what's slow, without another tab, agent, or complicated setup.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon" aria-hidden="true">⌁</div><h3>See what matters</h3><p>Rank queries by latency and frequency to find the bottlenecks with the biggest impact.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">⌕</div><h3>Get useful context</h3><p>Go beyond a slow query log with execution details and actionable index suggestions.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">›_</div><h3>Stay in your flow</h3><p>Run a single command from the terminal you already use. No dashboards to configure.</p></article>
+        </div>
+      </section>
+
+      <section class="bottom" id="get-started">
+        <div><h2>Make slow queries a quick fix.</h2><p>Install Traceback and get a clearer picture of your database.</p></div>
+        <a class="btn btn-primary" href="mailto:hello@traceback.dev?subject=Getting%20started%20with%20Traceback">Get started <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left"><a class="brand" href="#"><span class="brand-mark">›_</span>traceback</a><span>Better queries. Happier databases.</span></div>
+      <div class="footer-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="mailto:hello@traceback.dev">Contact</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore the remarkable life of the deep ocean at the fictional exhibition Below the Light.">
+  <title>Below the Light | A deep-sea exhibition</title>
+  <!-- Reading this as: a museum exhibition landing page for curious visitors and families, with an immersive, accessible editorial language, leaning toward native CSS and photographic storytelling. -->
+  <!-- Design variance: 7. Motion intensity: 4. Visual density: 3. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #eef3f2;
+      --surface: #dce8e6;
+      --text: #142c31;
+      --muted: #415b5f;
+      --line: #a4bab8;
+      --accent: #176b68;
+      --button: #155b59;
+      --button-text: #f3f8f7;
+      --image-bg: #243f43;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101e22;
+        --surface: #1a3034;
+        --text: #ecf4f2;
+        --muted: #bdcecb;
+        --line: #49615f;
+        --accent: #86d0c8;
+        --button: #a9ded8;
+        --button-text: #102b2b;
+        --image-bg: #243f43;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; object-fit: cover; background: var(--image-bg); }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(100% - 80px, 1400px); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.05;
+      text-decoration: none;
+      letter-spacing: -.04em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      display: inline-block;
+      position: relative;
+      flex: none;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { font-size: 14px; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover, .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .nav-links .nav-cta { color: var(--accent); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 7vw, 110px);
+      align-items: center;
+      padding-block: 56px 64px;
+    }
+    .hero-copy { max-width: 640px; }
+    .eyebrow {
+      margin: 0 0 24px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    h1 {
+      margin-bottom: 24px;
+      font-size: clamp(52px, 6.2vw, 90px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 600;
+      max-width: 9ch;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 34ch;
+      margin-bottom: 32px;
+      font-size: clamp(17px, 1.5vw, 20px);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      min-height: 52px;
+      padding: 14px 20px;
+      border: 1px solid var(--button);
+      background: var(--button);
+      color: var(--button-text);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .button:hover { opacity: .88; transform: translateY(-2px); }
+    .button:active { transform: translateY(1px); }
+    .hero-image { aspect-ratio: 1.12; max-height: 610px; }
+    .hero-image img { height: 100%; }
+    .intro {
+      border-top: 1px solid var(--line);
+      padding-block: clamp(72px, 10vw, 140px);
+      display: grid;
+      grid-template-columns: .5fr 1fr;
+      gap: 40px;
+    }
+    .section-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 8px 0 0;
+    }
+    .intro h2, .visit h2 {
+      max-width: 18ch;
+      font-size: clamp(36px, 4.5vw, 64px);
+      line-height: 1.06;
+      letter-spacing: -.055em;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .intro p:not(.section-note), .visit p {
+      max-width: 54ch;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .gallery { padding-bottom: clamp(72px, 10vw, 140px); }
+    .gallery-heading {
+      font-size: clamp(30px, 3.5vw, 48px);
+      letter-spacing: -.05em;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: start;
+      gap: 28px;
+    }
+    .gallery figure { margin: 0; }
+    .gallery figure:nth-child(2) { margin-top: 90px; }
+    .gallery img { aspect-ratio: 1.15; }
+    .gallery figure:nth-child(2) img { aspect-ratio: .9; }
+    figcaption { padding-top: 18px; }
+    figcaption h3 {
+      font-size: 21px;
+      letter-spacing: -.03em;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    figcaption p { color: var(--muted); line-height: 1.5; margin-bottom: 0; font-size: 15px; }
+    .visit {
+      background: var(--surface);
+      padding-block: clamp(64px, 8vw, 110px);
+    }
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr .7fr;
+      gap: clamp(48px, 10vw, 140px);
+      align-items: end;
+    }
+    .visit h2 { max-width: 15ch; }
+    .visit-details { border-top: 1px solid var(--line); }
+    .detail {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .detail strong { font-weight: 700; }
+    .detail span { color: var(--muted); }
+    .visit .button { margin-top: 30px; }
+    footer { padding-block: 32px; }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: arrive .7s both; }
+      .hero-image { animation: arrive .8s .12s both; }
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+    @media (max-width: 767px) {
+      .wrap { width: min(100% - 36px, 1400px); }
+      .nav { min-height: 64px; gap: 12px; }
+      .brand { font-size: 15px; }
+      .brand-mark { width: 23px; height: 23px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 13px; }
+      .nav-links a:first-child { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 46px 48px; }
+      h1 { font-size: clamp(52px, 12vw, 76px); }
+      .hero-image { aspect-ratio: 1.3; }
+      .intro { grid-template-columns: 1fr; gap: 18px; padding-block: 72px; }
+      .section-note { margin: 0; }
+      .gallery { padding-bottom: 72px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 36px; }
+      .gallery figure:nth-child(2) { margin-top: 0; }
+      .gallery figure:nth-child(2) img { aspect-ratio: 1.15; }
+      .visit-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Tide Museum home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Tide<br>Museum</span>
+      </a>
+      <div class="nav-links">
+        <a href="#exhibition">The exhibition</a>
+        <a href="#creatures">Creatures</a>
+        <a class="nav-cta" href="#visit">Plan your visit</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A deep-sea exhibition</p>
+        <h1 id="hero-title">Below the light</h1>
+        <p>Meet the extraordinary creatures living in the ocean's darkest places.</p>
+        <a class="button" href="#visit">Plan your visit <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-image">
+        <img src="https://picsum.photos/seed/deep-ocean-jellyfish/1200/1100" alt="Atmospheric placeholder image for the deep ocean exhibition" width="1200" height="1100" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="exhibition" class="intro wrap">
+      <p class="section-note">The exhibition</p>
+      <div>
+        <h2>Life finds a way in the dark.</h2>
+        <p>Far beyond the reach of sunlight, a remarkable world comes alive. Discover the adaptations, glowing signals, and surprising diversity of the deep sea.</p>
+      </div>
+    </section>
+
+    <section id="creatures" class="gallery wrap">
+      <h2 class="gallery-heading">Meet the inhabitants</h2>
+      <div class="gallery-grid">
+        <figure>
+          <img src="https://picsum.photos/seed/deep-sea-jelly/1100/960" alt="Placeholder image for a deep-sea jelly" width="1100" height="960" loading="lazy">
+          <figcaption>
+            <h3>Deep-sea jellies</h3>
+            <p>Drifters built for a world without sunlight.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="https://picsum.photos/seed/anglerfish-ocean-depths/800/900" alt="Placeholder image for an anglerfish" width="800" height="900" loading="lazy">
+          <figcaption>
+            <h3>Anglerfish</h3>
+            <p>A glowing lure in the darkness.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="visit" class="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <h2>Come closer to the unknown.</h2>
+          <p>Explore the deep at your own pace. This fictional exhibition is imagined for visitors of all ages.</p>
+        </div>
+        <div>
+          <div class="visit-details">
+            <div class="detail"><strong>Exhibition</strong><span>Below the Light</span></div>
+            <div class="detail"><strong>Venue</strong><span>Tide Museum, Ocean Gallery</span></div>
+            <div class="detail"><strong>Admission</strong><span>Exhibition details are illustrative.</span></div>
+          </div>
+          <a class="button" href="mailto:hello@example.com?subject=Below%20the%20Light%20enquiry">Contact the museum <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Tide Museum is a fictional museum concept.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

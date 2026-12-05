@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Rootline soil moisture sensors help growers see what is happening below the surface and make better irrigation decisions.">
+  <title>Rootline | Know your soil</title>
+  <!-- Reading this as a product landing page for farmers, with a practical, grounded language, leaning toward a modern agricultural editorial aesthetic. -->
+  <!-- Design variance: 7. Motion intensity: 4. Visual density: 4. Native CSS, with a single green accent. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f4ef;
+      --surface: #e5e9e0;
+      --text: #17231a;
+      --muted: #49564c;
+      --line: #bdc7ba;
+      --accent: #285a3c;
+      --button-text: #f8faf6;
+      --focus: #226640;
+      --image-bg: #c9d1c4;
+      --radius: 4px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151d18;
+        --surface: #233027;
+        --text: #edf2e9;
+        --muted: #c0cdc0;
+        --line: #536557;
+        --accent: #a6d4ab;
+        --button-text: #142019;
+        --focus: #b4e1ba;
+        --image-bg: #35473a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; width: 100%; object-fit: cover; background: var(--image-bg); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .wrap { width: min(100% - 64px, 1320px); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -.06em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 23px;
+      height: 23px;
+      display: inline-block;
+      background: var(--accent);
+      border-radius: 50% 50% 4px 50%;
+      transform: rotate(-45deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a, .footer-links a {
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .footer-links a:hover, .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: var(--button-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .button:hover { opacity: .88; }
+    .button:active { transform: translateY(1px); }
+    .nav .button { min-height: 42px; padding-inline: 18px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 76px);
+      align-items: center;
+      padding-block: 54px 70px;
+    }
+    .hero-copy { max-width: 620px; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; }
+    h1 {
+      margin-bottom: 24px;
+      font-size: clamp(44px, 5.2vw, 72px);
+      line-height: 1.07;
+      letter-spacing: -.065em;
+      font-weight: 800;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 440px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: clamp(17px, 1.5vw, 19px);
+      line-height: 1.6;
+    }
+    .hero-image { aspect-ratio: 1.13; border-radius: var(--radius); }
+    .intro {
+      padding: 32px 0 72px;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .intro h2, .section-title {
+      font-size: clamp(32px, 3.7vw, 50px);
+      letter-spacing: -.055em;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+    .intro p, .section-copy {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 58ch;
+    }
+    .intro p { margin: 5px 0 0; }
+    .benefits {
+      border-top: 1px solid var(--line);
+      padding: 70px 0 90px;
+    }
+    .benefits-head { max-width: 620px; margin-bottom: 42px; }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 24px;
+    }
+    .feature-photo { min-height: 420px; height: 100%; border-radius: var(--radius); }
+    .feature-list { display: grid; align-content: stretch; background: var(--surface); border-radius: var(--radius); padding: 8px 32px; }
+    .feature { padding: 27px 0; }
+    .feature + .feature { border-top: 1px solid var(--line); }
+    .feature h3 { font-size: 20px; letter-spacing: -.035em; margin-bottom: 8px; }
+    .feature p { color: var(--muted); line-height: 1.55; margin: 0; max-width: 38ch; }
+    .how {
+      padding: 84px 0;
+      border-top: 1px solid var(--line);
+    }
+    .how .section-title { max-width: 650px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(28px, 5vw, 80px);
+      margin-top: 48px;
+    }
+    .step { border-top: 2px solid var(--accent); padding-top: 22px; }
+    .step h3 { font-size: 19px; letter-spacing: -.03em; margin-bottom: 10px; }
+    .step p { color: var(--muted); line-height: 1.6; margin-bottom: 0; }
+    .closing {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+      padding-bottom: 90px;
+    }
+    .closing img { height: 100%; min-height: 360px; border-radius: var(--radius); }
+    .closing-copy {
+      background: var(--surface);
+      padding: clamp(32px, 5vw, 72px);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .closing-copy p { margin-bottom: 27px; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      min-height: 105px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-note { color: var(--muted); font-size: 13px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: arrive .65s ease-out both; }
+      .hero-image { animation: arrive .8s .08s ease-out both; }
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 767px) {
+      .wrap { width: min(100% - 36px, 1320px); }
+      .nav { height: 64px; gap: 12px; }
+      .brand { font-size: 21px; }
+      .nav-links { display: none; }
+      .nav .button { min-height: 40px; padding-inline: 13px; font-size: 13px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 48px 48px; }
+      h1 { font-size: clamp(42px, 11vw, 60px); }
+      .hero-image { aspect-ratio: 1.25; }
+      .intro { grid-template-columns: 1fr; gap: 4px; padding: 10px 0 56px; }
+      .benefits { padding: 55px 0 64px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .feature-photo { min-height: 280px; aspect-ratio: 1.3; }
+      .feature-list { padding-inline: 24px; }
+      .how { padding: 60px 0; }
+      .steps { grid-template-columns: 1fr; gap: 28px; margin-top: 35px; }
+      .closing { grid-template-columns: 1fr; padding-bottom: 60px; }
+      .closing img { min-height: 260px; aspect-ratio: 1.4; }
+      .closing-copy { min-height: 300px; }
+      .footer-inner { padding: 28px 0; align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Rootline home"><span class="brand-mark" aria-hidden="true"></span>rootline</a>
+      <div class="nav-links">
+        <a href="#benefits">Benefits</a>
+        <a href="#how-it-works">How it works</a>
+      </div>
+      <a class="button" href="mailto:hello@rootline.example?subject=Rootline%20inquiry">Talk to us</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Soil moisture sensing</p>
+        <h1 id="hero-title">Know your soil.<br>Grow with confidence.</h1>
+        <p>Rootline sensors show you when your soil needs water, so you can irrigate with confidence.</p>
+        <a class="button" href="#how-it-works">See how it works</a>
+      </div>
+      <img class="hero-image" src="https://picsum.photos/seed/rootline-farm-soil/1000/900" width="1000" height="900" alt="Landscape photograph" fetchpriority="high">
+    </section>
+
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <h2 id="intro-title">Good decisions start below ground.</h2>
+      <p>Soil can look dry on top and tell a different story underneath. Rootline gives you another way to understand what is happening where your crops grow.</p>
+    </section>
+
+    <section id="benefits" class="benefits wrap" aria-labelledby="benefits-title">
+      <div class="benefits-head">
+        <h2 id="benefits-title" class="section-title">A clearer picture of every field.</h2>
+        <p class="section-copy">Put useful soil information alongside your experience and make each irrigation decision with more context.</p>
+      </div>
+      <div class="benefits-grid">
+        <img class="feature-photo" src="https://picsum.photos/seed/rootline-growing-fields/1000/900" width="1000" height="900" alt="Landscape photograph" loading="lazy">
+        <div class="feature-list">
+          <article class="feature">
+            <h3>See moisture below the surface</h3>
+            <p>Understand changes in soil moisture without relying on the surface alone.</p>
+          </article>
+          <article class="feature">
+            <h3>Check from wherever you are</h3>
+            <p>Review field readings on your phone before heading out to irrigate.</p>
+          </article>
+          <article class="feature">
+            <h3>Put water where it matters</h3>
+            <p>Use field-level information to support your irrigation decisions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how wrap" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">Made to fit the way you farm.</h2>
+      <p class="section-copy">From installation to irrigation, Rootline keeps the process straightforward.</p>
+      <div class="steps">
+        <article class="step">
+          <h3>Place your sensors</h3>
+          <p>Choose representative spots in your fields and install the sensors in the soil.</p>
+        </article>
+        <article class="step">
+          <h3>Watch your readings</h3>
+          <p>Check moisture trends from your phone as conditions change.</p>
+        </article>
+        <article class="step">
+          <h3>Plan your irrigation</h3>
+          <p>Combine the readings with your knowledge of the crop, soil, and weather.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <img src="https://picsum.photos/seed/rootline-farm-landscape/1000/750" width="1000" height="750" alt="Landscape photograph" loading="lazy">
+      <div class="closing-copy">
+        <h2 id="closing-title" class="section-title">Let's talk about your fields.</h2>
+        <p class="section-copy">Tell us what you grow and how you irrigate. We will help you explore whether Rootline is a fit.</p>
+        <a class="button" href="mailto:hello@rootline.example?subject=Rootline%20inquiry">Talk to us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>rootline</a>
+      <span class="footer-note">Soil information for better-informed irrigation.</span>
+      <div class="footer-links">
+        <a href="#benefits">Benefits</a>
+        <a href="#how-it-works">How it works</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
