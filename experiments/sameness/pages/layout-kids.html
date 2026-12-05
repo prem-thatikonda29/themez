@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A weekend robotics club where children ages 8 to 12 build, experiment, and have fun together.">
+  <title>Little Circuit | Weekend Robotics Club</title>
+  <!-- Reading this as: a landing page for families, with a playful and reassuring language, leaning toward an accessible, colorful editorial aesthetic. -->
+  <!-- Design variance: 8. Motion intensity: 4. Visual density: 4. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f3ed;
+      --surface: #e5e9dc;
+      --surface-2: #d8e7c5;
+      --ink: #202920;
+      --muted: #4f5b4e;
+      --line: #aab3a3;
+      --accent: #426f2d;
+      --button: #263e20;
+      --button-text: #f7f9f2;
+      --radius: 18px;
+      --max: 1360px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171e18;
+        --surface: #253026;
+        --surface-2: #33472e;
+        --ink: #edf2e8;
+        --muted: #c1ccbd;
+        --line: #657361;
+        --accent: #b6d99f;
+        --button: #c9e4b8;
+        --button-text: #19251a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 64px), var(--max)); margin-inline: auto; }
+
+    .site-header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: -.06em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border: 6px solid var(--accent);
+      border-radius: 50%;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      right: -8px;
+      bottom: -5px;
+      border-radius: 50%;
+    }
+    .nav { display: flex; align-items: center; gap: 32px; }
+    .nav a { text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .nav a:not(.button):hover { color: var(--accent); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      min-height: 50px;
+      padding: 0 22px;
+      border: 1px solid var(--button);
+      border-radius: 999px;
+      background: var(--button);
+      color: var(--button-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); opacity: .9; }
+    .button:active { transform: scale(.98); }
+    .button-arrow { font-size: 19px; line-height: 1; }
+    .nav .button { min-height: 42px; padding-inline: 19px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.28fr .72fr .72fr;
+      grid-template-rows: minmax(250px, 1fr) minmax(180px, .68fr);
+      gap: 14px;
+      min-height: min(620px, calc(100dvh - 104px));
+      padding-bottom: 14px;
+    }
+    .tile { overflow: hidden; border-radius: var(--radius); }
+    .hero-copy {
+      grid-row: 1 / 3;
+      background: var(--surface-2);
+      padding: clamp(32px, 5vw, 74px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .eyebrow {
+      margin: 0 0 22px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    h1 {
+      max-width: 9ch;
+      margin-bottom: 22px;
+      font-size: clamp(46px, 5.9vw, 82px);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 31ch;
+      margin-bottom: 30px;
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .hero-photo { grid-column: 2 / 4; min-height: 0; background: var(--surface); }
+    .hero-photo img { object-position: center 48%; }
+    .hero-detail { background: var(--surface); min-height: 0; }
+    .hero-fact {
+      padding: clamp(20px, 2.5vw, 34px);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fact-symbol {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .hero-fact p {
+      margin: 16px 0 0;
+      max-width: 13ch;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 12%;
+      padding: 110px 0 100px;
+      align-items: start;
+    }
+    .intro h2, .section-title {
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+      margin-bottom: 0;
+    }
+    .intro-copy { padding-top: 8px; }
+    .intro-copy p {
+      max-width: 45ch;
+      font-size: clamp(18px, 1.8vw, 23px);
+      line-height: 1.5;
+      letter-spacing: -.02em;
+    }
+    .text-link {
+      display: inline-flex;
+      gap: 20px;
+      align-items: center;
+      padding: 8px 0;
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .text-link:hover { color: var(--accent); }
+
+    .activities { padding-bottom: 110px; }
+    .activities .section-title { margin-bottom: 36px; max-width: 12ch; }
+    .activity-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+    }
+    .activity-photo {
+      min-height: 470px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px clamp(28px, 4vw, 60px);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .activity-item + .activity-item { border-top: 1px solid var(--line); padding-top: 23px; margin-top: 23px; }
+    .activity-item h3 { margin-bottom: 8px; font-size: 24px; letter-spacing: -.04em; }
+    .activity-item p { margin-bottom: 0; color: var(--muted); line-height: 1.55; max-width: 31ch; }
+
+    .details {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 14px;
+      padding-bottom: 110px;
+    }
+    .details-photo {
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .details-copy {
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      padding: clamp(34px, 5vw, 70px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .details-copy h2 {
+      max-width: 12ch;
+      margin-bottom: 20px;
+      font-size: clamp(38px, 4.5vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    .details-copy p { max-width: 38ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
+    .details-copy .button { margin-top: 14px; }
+
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner {
+      padding: 30px 0 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: 14px; }
+    .footer-inner a:not(.brand) { font-size: 14px; font-weight: 700; text-decoration: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > * { animation: arrive .65s both; }
+      .hero-copy > *:nth-child(2) { animation-delay: .08s; }
+      .hero-copy > *:nth-child(3) { animation-delay: .16s; }
+      .hero-copy > *:nth-child(4) { animation-delay: .24s; }
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 900px) {
+      .wrap { width: min(calc(100% - 40px), var(--max)); }
+      .hero { grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 190px; min-height: 550px; }
+      .hero-copy { grid-row: 1 / 3; }
+      .hero-photo { grid-column: 2; }
+      .hero-detail { display: none; }
+      .hero-fact { grid-column: 2; }
+      .nav { gap: 20px; }
+    }
+    @media (max-width: 767px) {
+      .wrap { width: calc(100% - 32px); }
+      .site-header { height: 68px; }
+      .nav a:not(.button) { display: none; }
+      .hero {
+        min-height: 0;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 210px;
+        gap: 10px;
+      }
+      .hero-copy { grid-column: 1 / 3; grid-row: auto; min-height: 355px; padding: 34px 28px; }
+      h1 { font-size: clamp(45px, 10vw, 64px); }
+      .hero-photo { grid-column: 1; }
+      .hero-fact { grid-column: 2; padding: 22px; }
+      .hero-fact p { font-size: 14px; }
+      .intro { grid-template-columns: 1fr; gap: 24px; padding: 75px 0; }
+      .intro-copy { padding-top: 0; }
+      .activities { padding-bottom: 75px; }
+      .activity-grid, .details { grid-template-columns: 1fr; gap: 10px; }
+      .activity-photo { min-height: 320px; }
+      .activity-list { padding: 30px; }
+      .details { padding-bottom: 75px; }
+      .details-photo { min-height: 290px; }
+      .details-copy { padding: 38px 30px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap site-header">
+    <a class="brand" href="#top" aria-label="Little Circuit home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      little circuit
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#activities">What we do</a>
+      <a href="#details">Club details</a>
+      <a class="button" href="mailto:hello@littlecircuit.example?subject=Little%20Circuit%20club%20enquiry">Get in touch <span class="button-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="tile hero-copy">
+        <p class="eyebrow">Weekend robotics club</p>
+        <h1 id="hero-title">Big ideas start small.</h1>
+        <p>A hands-on robotics club for curious kids who like to make things move.</p>
+        <a class="button" href="#details">Explore the club <span class="button-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tile hero-photo">
+        <img src="https://picsum.photos/seed/little-circuit-making/1200/700" alt="A creative space for hands-on discovery" width="1200" height="700" fetchpriority="high">
+      </div>
+      <div class="tile hero-detail">
+        <img src="https://picsum.photos/seed/little-circuit-parts/600/500" alt="A close-up view of materials for making" width="600" height="500">
+      </div>
+      <div class="tile hero-fact">
+        <span class="fact-symbol" aria-hidden="true">8-12</span>
+        <p>Made for curious minds ages 8 to 12.</p>
+      </div>
+    </section>
+
+    <section class="wrap intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">Less screen time. More make time.</h2>
+      <div class="intro-copy">
+        <p>We bring imagination, engineering, and a little trial and error together. No experience needed, just a willingness to try.</p>
+        <a class="text-link" href="#activities">See what we make <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="wrap activities" id="activities" aria-labelledby="activities-title">
+      <h2 class="section-title" id="activities-title">Think it. Build it. Try it.</h2>
+      <div class="activity-grid">
+        <div class="activity-photo">
+          <img src="https://picsum.photos/seed/little-circuit-workshop/1000/900" alt="A place to experiment and build together" width="1000" height="900" loading="lazy">
+        </div>
+        <div class="activity-list">
+          <article class="activity-item">
+            <h3>Build something</h3>
+            <p>Put pieces together and turn an idea into a robot you can hold.</p>
+          </article>
+          <article class="activity-item">
+            <h3>Make it move</h3>
+            <p>Explore simple coding, motors, and sensors through playful challenges.</p>
+          </article>
+          <article class="activity-item">
+            <h3>Figure it out together</h3>
+            <p>Share ideas, test what works, and celebrate the surprising bits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap details" id="details" aria-labelledby="details-title">
+      <div class="details-photo">
+        <img src="https://picsum.photos/seed/little-circuit-curiosity/900/850" alt="A space for curious minds to explore" width="900" height="850" loading="lazy">
+      </div>
+      <div class="details-copy">
+        <h2 id="details-title">A weekend well spent.</h2>
+        <p>Little Circuit is for children ages 8 to 12. Beginners are welcome, and all building materials are provided.</p>
+        <p>Ask us about upcoming sessions, locations, and availability.</p>
+        <a class="button" href="mailto:hello@littlecircuit.example?subject=Little%20Circuit%20club%20enquiry">Get in touch <span class="button-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        little circuit
+      </a>
+      <p>Made for curious minds and busy hands.</p>
+      <a href="mailto:hello@littlecircuit.example">hello@littlecircuit.example</a>
+    </div>
+  </footer>
+</body>
+</html>

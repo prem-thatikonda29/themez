@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18221c">
+  <meta name="description" content="Rootline soil moisture sensors help farmers make more informed irrigation decisions.">
+  <title>Rootline | Know what your soil needs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --surface: #f3f5ef;
+      --surface-alt: #e5ebe1;
+      --text: #1b2920;
+      --muted: #47584b;
+      --line: #b8c5b8;
+      --accent: #355d3f;
+      --accent-contrast: #f6f8f2;
+      --button: #213f2b;
+      --button-text: #f6f8f2;
+      --radius: 4px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #172019;
+        --surface-alt: #222e24;
+        --text: #eef3e9;
+        --muted: #c1cdbf;
+        --line: #506052;
+        --accent: #a7c9a8;
+        --accent-contrast: #172019;
+        --button: #b7d4b4;
+        --button-text: #162219;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid #d8eab5;
+      outline-offset: 5px;
+    }
+    .wrap { width: min(100% - 96px, 1320px); margin-inline: auto; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      color: #f7f8f2;
+      background: #27372a;
+      overflow: hidden;
+    }
+    .hero-image, .hero-shade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-image {
+      z-index: -2;
+      object-fit: cover;
+      object-position: center 58%;
+    }
+    .hero-shade {
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(13, 27, 17, .84) 0%, rgba(13, 27, 17, .55) 47%, rgba(13, 27, 17, .18) 100%),
+                  linear-gradient(180deg, rgba(13, 27, 17, .49), transparent 30%, rgba(13, 27, 17, .25));
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      border-bottom: 1px solid rgba(244, 248, 238, .35);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: "Manrope", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -.06em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border: 2px solid currentColor;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      flex: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 35px; }
+    .nav-links a, .nav-contact {
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-contact:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .nav-contact { border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+    .hero-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-block: 48px 78px;
+    }
+    .hero-copy { max-width: 820px; }
+    .eyebrow {
+      margin: 0 0 24px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+    h1 {
+      max-width: 800px;
+      margin-bottom: 24px;
+      font-size: clamp(48px, 6.5vw, 88px);
+      line-height: 1.03;
+      letter-spacing: -.065em;
+      font-weight: 700;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 510px;
+      margin-bottom: 34px;
+      font-size: clamp(17px, 1.5vw, 20px);
+      line-height: 1.55;
+      color: #f0f4e9;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: var(--button);
+      color: var(--button-text);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); opacity: .9; }
+    .button:active { transform: translateY(1px); }
+    .hero .button { background: #e3edda; color: #1c3523; }
+    .arrow { font-size: 20px; line-height: 1; font-weight: 400; }
+    .intro { padding-block: 110px 120px; }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: clamp(50px, 9vw, 150px);
+      align-items: start;
+    }
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-size: clamp(36px, 4.2vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    .intro-copy {
+      max-width: 510px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 42px;
+      margin-top: 90px;
+    }
+    .benefit { border-top: 1px solid var(--line); padding-top: 23px; }
+    .benefit h3 { margin-bottom: 12px; font-size: 20px; letter-spacing: -.035em; }
+    .benefit p { max-width: 300px; margin-bottom: 0; color: var(--muted); line-height: 1.6; }
+    .feature {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      background: var(--surface-alt);
+    }
+    .feature-image { min-height: 590px; height: 100%; object-fit: cover; }
+    .feature-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(50px, 7vw, 110px);
+    }
+    .feature-copy p {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid currentColor;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .text-link:hover { gap: 32px; }
+    .closing { padding-block: 125px; }
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr .7fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .closing p { max-width: 450px; color: var(--muted); font-size: 18px; line-height: 1.6; }
+    .closing-image { height: 320px; object-fit: cover; }
+    footer { border-top: 1px solid var(--line); padding-block: 32px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-copy { color: var(--muted); font-size: 14px; }
+    .footer-link { color: var(--text); font-size: 14px; text-decoration: none; }
+    .footer-link:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: arrive .7s ease-out both; }
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    @media (max-width: 767px) {
+      .wrap { width: min(100% - 40px, 1320px); }
+      .nav { height: 68px; }
+      .brand { font-size: 22px; }
+      .nav-links { display: none; }
+      .nav-contact { font-size: 13px; }
+      .hero { min-height: 100svh; }
+      .hero-image { object-position: 62% center; }
+      .hero-shade { background: linear-gradient(90deg, rgba(13, 27, 17, .82), rgba(13, 27, 17, .38)), linear-gradient(180deg, rgba(13, 27, 17, .4), transparent 35%); }
+      .hero-content { align-items: center; padding-block: 48px 72px; }
+      h1 { font-size: clamp(45px, 10vw, 68px); }
+      .intro { padding-block: 76px; }
+      .intro-grid, .benefits, .feature, .closing-grid { grid-template-columns: 1fr; }
+      .intro-grid { gap: 12px; }
+      .intro-copy { font-size: 17px; }
+      .benefits { gap: 30px; margin-top: 55px; }
+      .feature-image { min-height: 0; height: 340px; }
+      .feature-copy { padding: 60px 20px 70px; }
+      .closing { padding-block: 76px; }
+      .closing-grid { gap: 40px; }
+      .closing-image { height: 260px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reading this as a landing page for farmers, with a practical and confident visual language, built in native CSS.
+       DESIGN_VARIANCE: 7; MOTION_INTENSITY: 3; VISUAL_DENSITY: 4. -->
+  <header class="hero">
+    <img class="hero-image" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="Cultivated fields stretching toward the horizon" fetchpriority="high">
+    <div class="hero-shade" aria-hidden="true"></div>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Rootline home"><span class="brand-mark" aria-hidden="true"></span>rootline</a>
+      <div class="nav-links">
+        <a href="#how-it-helps">How it helps</a>
+        <a href="#the-sensor">The sensor</a>
+      </div>
+      <a class="nav-contact" href="mailto:hello@rootline.example">Contact us</a>
+    </nav>
+    <div class="hero-content wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Soil moisture, made visible</p>
+        <h1>Know your soil.<br>Grow with confidence.</h1>
+        <p>Rootline sensors show you what is happening below the surface, so you can water with clarity.</p>
+        <a class="button" href="#the-sensor">Explore the sensor <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap" id="how-it-helps">
+      <div class="intro-grid">
+        <h2 class="section-title">Better decisions start underground.</h2>
+        <p class="intro-copy">A field can look dry on top and tell a different story below. Rootline brings soil moisture information closer to your everyday decisions.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <h3>See below the surface</h3>
+          <p>Understand moisture where your crops need it, not just what you can see from the road.</p>
+        </div>
+        <div class="benefit">
+          <h3>Water with purpose</h3>
+          <p>Use field readings alongside your experience to decide when it is time to irrigate.</p>
+        </div>
+        <div class="benefit">
+          <h3>Spend time where it matters</h3>
+          <p>Check conditions remotely and make each trip to the field count.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="the-sensor">
+      <img class="feature-image" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Green crops growing in rich soil" loading="lazy">
+      <div class="feature-copy">
+        <h2 class="section-title">A clearer picture of every field.</h2>
+        <p>Place a Rootline sensor in the soil and follow moisture conditions from your phone. Simple information, ready when you need it.</p>
+        <a class="text-link" href="mailto:hello@rootline.example?subject=Rootline%20sensor%20inquiry">Ask about Rootline <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="closing wrap">
+      <div class="closing-grid">
+        <div>
+          <h2 class="section-title">Built for the work of growing.</h2>
+          <p>Every field is different. Tell us what you grow and we will help you find the right place to start.</p>
+          <a class="button" href="mailto:hello@rootline.example">Contact us <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <img class="closing-image" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Rows of crops in an agricultural field" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>rootline</a>
+      <span class="footer-copy">Soil insight for better growing.</span>
+      <a class="footer-link" href="mailto:hello@rootline.example">hello@rootline.example</a>
+    </div>
+  </footer>
+</body>
+</html>

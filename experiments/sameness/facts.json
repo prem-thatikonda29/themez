@@ -1,0 +1,374 @@
+[
+  {
+    "file": "layout-bakery.html",
+    "setup": "layout",
+    "headingFont": "Manrope",
+    "bodyFont": "DM Sans",
+    "background": "rgb(238, 241, 236)",
+    "headings": [
+      "A little more time makes better bread.",
+      "Something for the table.",
+      "Come on in."
+    ]
+  },
+  {
+    "file": "layout-bank.html",
+    "setup": "layout",
+    "headingFont": "Manrope",
+    "bodyFont": "DM Sans",
+    "background": "rgb(243, 245, 241)",
+    "headings": [
+      "A good neighbor for the road ahead.",
+      "From questions to keys.",
+      "Questions are welcome here.",
+      "Let us talk about home."
+    ]
+  },
+  {
+    "file": "layout-dentist.html",
+    "setup": "layout",
+    "headingFont": "Manrope",
+    "bodyFont": "DM Sans",
+    "background": "rgb(245, 247, 244)",
+    "headings": [
+      "A familiar place to feel at ease.",
+      "Care for all the in-between moments.",
+      "We're here when you need us."
+    ]
+  },
+  {
+    "file": "layout-devtool.html",
+    "setup": "layout",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "Space Grotesk",
+    "background": "rgb(242, 243, 238)",
+    "headings": [
+      "Clarity, one command away.",
+      "Built for the place you work.",
+      "Start with the slow stuff."
+    ]
+  },
+  {
+    "file": "layout-farm.html",
+    "setup": "layout",
+    "headingFont": "Manrope",
+    "bodyFont": "DM Sans",
+    "background": "rgb(243, 245, 239)",
+    "headings": [
+      "Better decisions start underground.",
+      "A clearer picture of every field.",
+      "Built for the work of growing."
+    ]
+  },
+  {
+    "file": "layout-funeral.html",
+    "setup": "layout",
+    "headingFont": "Playfair Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(245, 246, 242)",
+    "headings": [
+      "There is no one right way to say goodbye.",
+      "Care shaped around you.",
+      "A little planning can be a lasting kindness.",
+      "Whenever you need us, we are here."
+    ]
+  },
+  {
+    "file": "layout-kids.html",
+    "setup": "layout",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "DM Sans",
+    "background": "rgb(242, 243, 237)",
+    "headings": [
+      "Less screen time. More make time.",
+      "Think it. Build it. Try it.",
+      "A weekend well spent."
+    ]
+  },
+  {
+    "file": "layout-law.html",
+    "setup": "layout",
+    "headingFont": "DM Serif Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(244, 245, 242)",
+    "headings": [
+      "Your home matters.So do your rights.",
+      "Support for the issues that affect home.",
+      "A conversation, not a courtroom lecture.",
+      "Let's talk about your situation."
+    ]
+  },
+  {
+    "file": "layout-metal.html",
+    "setup": "layout",
+    "headingFont": "Barlow Condensed",
+    "bodyFont": "DM Sans",
+    "background": "rgb(23, 24, 23)",
+    "headings": [
+      "Heavy as the silence",
+      "The Long Descent Tour",
+      "Turn it up. Stay a while."
+    ]
+  },
+  {
+    "file": "layout-museum.html",
+    "setup": "layout",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "DM Sans",
+    "background": "rgb(237, 242, 239)",
+    "headings": [
+      "There is more life in the dark than you might imagine.",
+      "A world built for the dark.",
+      "Come see what lives below."
+    ]
+  },
+  {
+    "file": "plain-bakery.html",
+    "setup": "plain",
+    "headingFont": "Fraunces",
+    "bodyFont": "DM Sans",
+    "background": "rgb(245, 241, 231)",
+    "headings": [
+      "The daily good stuff.",
+      "Good things take their sweet time.",
+      "There’s always room at our table."
+    ]
+  },
+  {
+    "file": "plain-bank.html",
+    "setup": "plain",
+    "headingFont": "DM Serif Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(248, 246, 238)",
+    "headings": [
+      "Big milestone.Neighborly support.",
+      "Let's take itone step at a time.",
+      "Come on in."
+    ]
+  },
+  {
+    "file": "plain-dentist.html",
+    "setup": "plain",
+    "headingFont": "DM Serif Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(250, 248, 241)",
+    "headings": [
+      "Care for every chapter.",
+      "Good dentistry starts with good listening.",
+      "Let’s make your smile feel at home."
+    ]
+  },
+  {
+    "file": "plain-devtool.html",
+    "setup": "plain",
+    "headingFont": "DM Sans",
+    "bodyFont": "DM Sans",
+    "background": "rgb(13, 16, 15)",
+    "headings": [
+      "The signal, minus the noise.",
+      "Make slow queries a quick fix."
+    ]
+  },
+  {
+    "file": "plain-farm.html",
+    "setup": "plain",
+    "headingFont": "DM Serif Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(244, 241, 231)",
+    "headings": [
+      "Listen to your land.It has a lot to say.",
+      "Put down roots.We’ll do the rest.",
+      "A little insight goes a long way."
+    ]
+  },
+  {
+    "file": "plain-funeral.html",
+    "setup": "plain",
+    "headingFont": "Playfair Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(251, 250, 246)",
+    "headings": [
+      "A farewell as unique as the life it honors.",
+      "Care, in every form.",
+      "We're here to listen."
+    ]
+  },
+  {
+    "file": "plain-kids.html",
+    "setup": "plain",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "DM Sans",
+    "background": "rgb(251, 248, 239)",
+    "headings": [
+      "Make things. Make friends. Make mistakes.",
+      "A little structure. A lot of imagination.",
+      "Let's make something amazing."
+    ]
+  },
+  {
+    "file": "plain-law.html",
+    "setup": "plain",
+    "headingFont": "Playfair Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(252, 251, 245)",
+    "headings": [
+      "Whatever brought you here,we’re here to listen.",
+      "Real people.Real advocacy.",
+      "Let’s take the nextstep together.",
+      "Let’s talk about home."
+    ]
+  },
+  {
+    "file": "plain-metal.html",
+    "setup": "plain",
+    "headingFont": "Cormorant Garamond",
+    "bodyFont": "DM Sans",
+    "background": "rgb(17, 17, 15)",
+    "headings": [
+      "A hymn forthe hollow.",
+      "Into the dark.",
+      "Until the light returns."
+    ]
+  },
+  {
+    "file": "plain-museum.html",
+    "setup": "plain",
+    "headingFont": "Playfair Display",
+    "bodyFont": "DM Sans",
+    "background": "rgb(6, 26, 34)",
+    "headings": [
+      "There’s more to the ocean than meets the eye.",
+      "Strange. Brilliant. Alive.",
+      "Ready to dive in?"
+    ]
+  },
+  {
+    "file": "skill-bakery.html",
+    "setup": "skill",
+    "headingFont": "Outfit",
+    "bodyFont": "DM Sans",
+    "background": "rgb(243, 243, 237)",
+    "headings": [
+      "Made slowly.Shared often.",
+      "What’s in the oven",
+      "Come on in."
+    ]
+  },
+  {
+    "file": "skill-bank.html",
+    "setup": "skill",
+    "headingFont": "Avenir Next",
+    "bodyFont": "Avenir Next",
+    "background": "rgb(245, 246, 242)",
+    "headings": [
+      "A little more guidance goes a long way.",
+      "Start with what you know.",
+      "Good questions belong here.",
+      "A few things you may be wondering.",
+      "Let's talk about home."
+    ]
+  },
+  {
+    "file": "skill-dentist.html",
+    "setup": "skill",
+    "headingFont": "Nunito Sans",
+    "bodyFont": "DM Sans",
+    "background": "rgb(247, 249, 246)",
+    "headings": [
+      "A little more comfort at the dentist.",
+      "Care for every stage.",
+      "Come on in.",
+      "A few helpful answers."
+    ]
+  },
+  {
+    "file": "skill-devtool.html",
+    "setup": "skill",
+    "headingFont": "Manrope",
+    "bodyFont": "Manrope",
+    "background": "rgb(244, 245, 241)",
+    "headings": [
+      "Less searching.More knowing.",
+      "Start with a single command.",
+      "A clearer path to the fix.",
+      "Know where your database spends its time."
+    ]
+  },
+  {
+    "file": "skill-farm.html",
+    "setup": "skill",
+    "headingFont": "Manrope",
+    "bodyFont": "DM Sans",
+    "background": "rgb(243, 244, 239)",
+    "headings": [
+      "Good decisions start below ground.",
+      "A clearer picture of every field.",
+      "Made to fit the way you farm.",
+      "Let's talk about your fields."
+    ]
+  },
+  {
+    "file": "skill-funeral.html",
+    "setup": "skill",
+    "headingFont": "Libre Baskerville",
+    "bodyFont": "DM Sans",
+    "background": "rgb(244, 245, 241)",
+    "headings": [
+      "You don't have to navigate this alone.",
+      "A personal way to remember.",
+      "A little planning can bring peace of mind.",
+      "Questions you may have.",
+      "Whenever you are ready."
+    ]
+  },
+  {
+    "file": "skill-kids.html",
+    "setup": "skill",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "DM Sans",
+    "background": "rgb(241, 243, 238)",
+    "headings": [
+      "Ideas are better when you build them.",
+      "A good place to be curious.",
+      "Come see what we're making."
+    ]
+  },
+  {
+    "file": "skill-law.html",
+    "setup": "skill",
+    "headingFont": "Libre Baskerville",
+    "bodyFont": "DM Sans",
+    "background": "rgb(246, 247, 244)",
+    "headings": [
+      "Help with the place you call home.",
+      "Legal advice that starts with listening.",
+      "A clear place to begin.",
+      "Questions you may have.",
+      "Let's talk about your situation."
+    ]
+  },
+  {
+    "file": "skill-metal.html",
+    "setup": "skill",
+    "headingFont": "Barlow Condensed",
+    "bodyFont": "DM Sans",
+    "background": "rgb(23, 25, 23)",
+    "headings": [
+      "Turn it up.Let it linger.",
+      "Live in the dark.",
+      "Hear the record."
+    ]
+  },
+  {
+    "file": "skill-museum.html",
+    "setup": "skill",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "DM Sans",
+    "background": "rgb(238, 243, 242)",
+    "headings": [
+      "Life finds a way in the dark.",
+      "Meet the inhabitants",
+      "Come closer to the unknown."
+    ]
+  }
+]

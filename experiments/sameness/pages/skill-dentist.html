@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Family dentistry with a gentle approach at Willow Bend Dental in Maple Hollow.">
+  <meta name="color-scheme" content="light dark">
+  <title>Willow Bend Dental | Care for every smile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Reading this as a family dental clinic landing page for a small-town community, with a reassuring, approachable language, leaning toward a calm native-CSS aesthetic.
+       Design variance: 4; motion intensity: 3; visual density: 4. */
+    :root {
+      color-scheme: light dark;
+      --page: #f7f9f6;
+      --surface: #e9f1ec;
+      --surface-strong: #dcebe1;
+      --ink: #1c3028;
+      --muted: #435b4e;
+      --accent: #235e47;
+      --button-text: #f8fbf8;
+      --line: #b9cbc0;
+      --image-bg: #dae5dc;
+      --focus: #b05b26;
+      --radius: 12px;
+      --width: 1240px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #17241e;
+        --surface: #21352a;
+        --surface-strong: #2c4738;
+        --ink: #f0f6f0;
+        --muted: #c3d3c7;
+        --accent: #a5d7b8;
+        --button-text: #14261c;
+        --line: #526c5c;
+        --image-bg: #2d4235;
+        --focus: #ffc593;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "DM Sans", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    img { display: block; width: 100%; object-fit: cover; background: var(--image-bg); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--width), calc(100% - 64px)); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+      font-family: "Nunito Sans", sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -.045em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--button-text);
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a, .footer-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav-links a:not(.button):hover, .footer-links a:hover, .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50px;
+      padding: 13px 22px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: var(--button-text);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    .button:hover { opacity: .88; }
+    .button:active { transform: translateY(1px); }
+    .button-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .nav .button { min-height: 42px; padding: 10px 17px; }
+    .mobile-menu { display: none; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr .96fr;
+      align-items: center;
+      gap: clamp(42px, 6vw, 88px);
+      padding-block: clamp(44px, 6vw, 78px);
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Nunito Sans", Arial, sans-serif; }
+    h1 {
+      max-width: 630px;
+      margin-bottom: 20px;
+      font-size: clamp(42px, 5.2vw, 70px);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+      font-weight: 800;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 480px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-image { aspect-ratio: 1.17; border-radius: var(--radius); }
+    .section { padding-block: clamp(68px, 8vw, 110px); }
+    .section h2 {
+      max-width: 700px;
+      margin-bottom: 18px;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+    .lead { max-width: 610px; color: var(--muted); font-size: 17px; }
+    .intro { background: var(--surface); }
+    .intro-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+    .intro-grid h2 { margin-bottom: 0; }
+    .intro-copy p { max-width: 580px; font-size: 18px; color: var(--muted); }
+    .text-link { display: inline-block; color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+    .services-head { margin-bottom: 38px; }
+    .services-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+    .service-main, .service-small {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .service-main img { aspect-ratio: 1.9; }
+    .service-body { padding: 28px 30px 32px; }
+    .service-body h3, .service-small h3 { margin-bottom: 8px; font-size: 24px; letter-spacing: -.025em; }
+    .service-body p, .service-small p { max-width: 48ch; margin-bottom: 0; color: var(--muted); }
+    .service-side { display: grid; gap: 20px; }
+    .service-small { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
+    .service-small:nth-child(2) { background: var(--surface-strong); }
+    .visit { background: var(--surface); }
+    .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 90px); align-items: center; }
+    .visit-image { aspect-ratio: 1.08; border-radius: var(--radius); }
+    .visit-copy .lead { margin-bottom: 28px; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0 0 30px; }
+    .details dt { margin-bottom: 6px; font-weight: 700; }
+    .details dd { margin: 0; color: var(--muted); }
+    .details a { text-underline-offset: 3px; }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 8vw, 110px); }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { position: relative; padding: 20px 36px 20px 0; cursor: pointer; list-style: none; font-weight: 700; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 4px; top: 15px; color: var(--accent); font-size: 25px; font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 60ch; margin: 0 0 20px; color: var(--muted); }
+    .footer { border-top: 1px solid var(--line); padding-block: 38px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 30px; align-items: center; }
+    .footer p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .nav-links .nav-secondary { display: none; }
+      .hero { gap: 36px; }
+      h1 { font-size: clamp(40px, 6vw, 56px); }
+    }
+    @media (max-width: 767px) {
+      .wrap { width: min(100% - 36px, var(--width)); }
+      .nav { min-height: 68px; gap: 12px; }
+      .brand { font-size: 18px; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; position: relative; border: 0; }
+      .mobile-menu summary {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 9px 14px;
+        font-size: 14px;
+      }
+      .mobile-menu summary::after { content: none; }
+      .mobile-menu[open] summary::after { content: none; }
+      .mobile-menu nav {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        top: calc(100% + 8px);
+        min-width: 210px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--page);
+      }
+      .mobile-menu nav a { display: block; padding: 10px 12px; text-decoration: none; font-weight: 700; font-size: 14px; }
+      .hero, .intro-grid, .services-grid, .visit-grid, .faq-grid { grid-template-columns: 1fr; }
+      .hero { padding-block: 42px 54px; gap: 34px; }
+      h1 { max-width: 550px; font-size: clamp(40px, 10vw, 58px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 17px; }
+      .hero-image { aspect-ratio: 1.3; }
+      .intro-grid, .visit-grid, .faq-grid { gap: 30px; }
+      .services-head { margin-bottom: 28px; }
+      .service-main img { aspect-ratio: 1.5; }
+      .visit-image { aspect-ratio: 1.3; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .actions { align-items: stretch; flex-direction: column; }
+      .details { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Willow Bend Dental home">
+        <span class="brand-mark" aria-hidden="true">w</span>
+        <span>willow bend dental</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#care">Our care</a>
+        <a href="#visit">Your visit</a>
+        <a class="nav-secondary" href="#questions">Questions</a>
+        <a class="button" href="tel:+15550142860">Call to book</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="#care">Our care</a>
+          <a href="#visit">Your visit</a>
+          <a href="#questions">Questions</a>
+          <a href="tel:+15550142860">Call to book</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Family dentistry in Maple Hollow</p>
+        <h1 id="hero-title">Good care for every smile.</h1>
+        <p>Friendly, thoughtful dental care for your whole family, from first visits to familiar checkups.</p>
+        <div class="actions">
+          <a class="button" href="tel:+15550142860">Call to book</a>
+          <a class="button button-outline" href="#care">Explore our care</a>
+        </div>
+      </div>
+      <img class="hero-image" src="https://picsum.photos/seed/willow-bend-family-smiles/1100/940" width="1100" height="940" alt="A welcoming moment at Willow Bend Dental" fetchpriority="high">
+    </section>
+
+    <section class="intro section" aria-labelledby="welcome-title">
+      <div class="wrap intro-grid">
+        <h2 id="welcome-title">A little more comfort at the dentist.</h2>
+        <div class="intro-copy">
+          <p>We believe a good visit starts with listening. Our team takes time to answer questions and explain your options, so you can feel at home in the chair.</p>
+          <a class="text-link" href="#visit">Plan your first visit &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="care" aria-labelledby="care-title">
+      <div class="services-head">
+        <h2 id="care-title">Care for every stage.</h2>
+        <p class="lead">Whether it's a routine cleaning or a tooth that needs attention, we're here to help.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-main">
+          <img src="https://picsum.photos/seed/willow-bend-dental-care/1000/550" width="1000" height="550" loading="lazy" alt="A calm space for a dental visit">
+          <div class="service-body">
+            <h3>Preventive care</h3>
+            <p>Regular exams, cleanings, and practical guidance to help keep your smile healthy.</p>
+          </div>
+        </article>
+        <div class="service-side">
+          <article class="service-small">
+            <h3>Children's dentistry</h3>
+            <p>Patient, friendly visits that help little ones feel comfortable as they grow.</p>
+          </article>
+          <article class="service-small">
+            <h3>Restorative care</h3>
+            <p>Fillings, crowns, and personalized treatment when your teeth need a little extra care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <img class="visit-image" src="https://picsum.photos/seed/willow-bend-clinic-welcome/900/850" width="900" height="850" loading="lazy" alt="A bright, welcoming space">
+        <div class="visit-copy">
+          <h2 id="visit-title">Come on in.</h2>
+          <p class="lead">New to our practice? Give us a call. We'll help you find a time and answer any questions before you arrive.</p>
+          <dl class="details">
+            <div>
+              <dt>Find us</dt>
+              <dd>18 Willow Lane<br>Maple Hollow, PA 17000</dd>
+            </div>
+            <div>
+              <dt>Office hours</dt>
+              <dd>Monday-Friday<br>8:00 am-5:00 pm</dd>
+            </div>
+          </dl>
+          <a class="button" href="tel:+15550142860">Call to book</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="questions" aria-labelledby="questions-title">
+      <div class="faq-grid">
+        <div>
+          <h2 id="questions-title">A few helpful answers.</h2>
+          <p class="lead">Still have a question? We're happy to talk.</p>
+          <a class="text-link" href="tel:+15550142860">(555) 014-2860</a>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Are you welcoming new patients?</summary>
+            <p>Yes. Children and adults are welcome. Call our office and we'll help you arrange your first visit.</p>
+          </details>
+          <details>
+            <summary>What should I bring to my first appointment?</summary>
+            <p>Please bring a photo ID, your insurance information if you have it, and a list of any medications you take.</p>
+          </details>
+          <details>
+            <summary>Can I ask about insurance before booking?</summary>
+            <p>Absolutely. Call our team with your plan details and we can discuss coverage and payment options with you.</p>
+          </details>
+          <details>
+            <summary>What if I'm nervous about my visit?</summary>
+            <p>Let us know when you call. We'll listen to your concerns, explain what to expect, and take things at a comfortable pace.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">w</span><span>willow bend dental</span></a>
+        <p>Family dental care in Maple Hollow.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#care">Our care</a>
+        <a href="#visit">Your visit</a>
+        <a href="tel:+15550142860">Call to book</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

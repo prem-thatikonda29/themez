@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A hands-on weekend robotics club for curious kids ages 8 to 12.">
+  <title>Little Sparks Robotics Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17243a;
+      --muted: #58677a;
+      --cream: #fbf8ef;
+      --yellow: #ffd653;
+      --blue: #b9def5;
+      --coral: #ff896e;
+      --green: #d4edb4;
+      --line: #dce2df;
+      --white: #fffefa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #326cb5; outline-offset: 4px; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    .announcement {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: 9px 20px;
+    }
+    .announcement span { color: var(--yellow); }
+    header { border-bottom: 1px solid rgba(23,36,58,.1); }
+    .nav { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: -.05em; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--yellow); font-size: 23px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 700; }
+    .nav-links a:not(.button) { text-decoration: none; }
+    .nav-links a:not(.button):hover { text-decoration: underline; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 14px; padding: 14px 21px; border: 2px solid var(--ink); border-radius: 9px; background: var(--yellow); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; line-height: 1.2; box-shadow: 3px 3px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .button.dark { background: var(--ink); color: #fff; box-shadow: 3px 3px 0 #7b9e55; }
+    .hero { padding: 78px 0 70px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: #526d4b; font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 8px; height: 8px; background: #80b46c; border-radius: 50%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; }
+    h1 { max-width: 610px; margin-bottom: 22px; font-size: clamp(48px, 5.7vw, 76px); line-height: 1.03; letter-spacing: -.065em; }
+    .highlight { position: relative; white-space: nowrap; z-index: 0; }
+    .highlight:after { content: ""; position: absolute; z-index: -1; height: .22em; background: var(--yellow); left: 0; right: 0; bottom: .08em; transform: rotate(-2deg); }
+    .hero-copy { max-width: 480px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
+    .text-link { font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+    .hero-note { margin: 25px 0 0; color: var(--muted); font-size: 13px; }
+    .hero-note strong { color: var(--ink); }
+    .visual { position: relative; min-height: 460px; display: grid; place-items: center; }
+    .visual-bg { position: absolute; inset: 12px 0 10px 22px; background: var(--blue); border: 2px solid var(--ink); border-radius: 48% 44% 42% 45%; transform: rotate(-5deg); }
+    .visual-bg:before, .visual-bg:after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.38); }
+    .visual-bg:before { width: 70px; height: 70px; top: 55px; right: 85px; }
+    .visual-bg:after { width: 25px; height: 25px; bottom: 70px; left: 55px; }
+    .robot { position: relative; width: 225px; height: 280px; transform: rotate(5deg); }
+    .antenna { position: absolute; left: 108px; top: 0; width: 7px; height: 38px; background: var(--ink); border-radius: 5px; }
+    .antenna:before { content: ""; position: absolute; width: 21px; height: 21px; background: var(--coral); border: 3px solid var(--ink); border-radius: 50%; left: -10px; top: -11px; }
+    .robot-head { position: absolute; top: 34px; left: 23px; width: 180px; height: 127px; border: 4px solid var(--ink); border-radius: 34px; background: var(--cream); box-shadow: 7px 8px 0 rgba(23,36,58,.16); }
+    .robot-head:before, .robot-head:after { content: ""; position: absolute; top: 49px; width: 15px; height: 30px; background: var(--coral); border: 4px solid var(--ink); }
+    .robot-head:before { left: -18px; border-radius: 8px 0 0 8px; }
+    .robot-head:after { right: -18px; border-radius: 0 8px 8px 0; }
+    .face { position: absolute; inset: 22px 20px 24px; border-radius: 20px; background: var(--ink); display: flex; justify-content: center; align-items: center; gap: 25px; }
+    .eye { width: 17px; height: 22px; background: var(--yellow); border-radius: 50%; }
+    .mouth { position: absolute; width: 22px; height: 10px; border-bottom: 3px solid var(--yellow); border-radius: 50%; bottom: 14px; }
+    .robot-body { position: absolute; left: 45px; top: 168px; width: 136px; height: 91px; background: var(--coral); border: 4px solid var(--ink); border-radius: 22px 22px 28px 28px; }
+    .robot-body:before { content: "✦"; position: absolute; display: grid; place-items: center; inset: 19px 42px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 50%; font-size: 22px; line-height: 1; }
+    .arm { position: absolute; top: 180px; width: 43px; height: 13px; background: var(--cream); border: 3px solid var(--ink); border-radius: 12px; }
+    .arm.left { left: 5px; transform: rotate(-35deg); }
+    .arm.right { right: 3px; transform: rotate(35deg); }
+    .leg { position: absolute; top: 249px; width: 26px; height: 31px; background: var(--ink); border-radius: 0 0 10px 10px; }
+    .leg.left { left: 66px; } .leg.right { right: 66px; }
+    .sticker { position: absolute; z-index: 2; background: var(--white); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: 700; line-height: 1.3; }
+    .sticker.top { top: 45px; right: -5px; transform: rotate(7deg); }
+    .sticker.bottom { bottom: 52px; left: 0; transform: rotate(-6deg); }
+    .sticker span { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .spark { position: absolute; font-size: 35px; color: var(--ink); }
+    .spark.one { top: 65px; left: 45px; } .spark.two { bottom: 68px; right: 35px; color: #ed725c; }
+    .facts { background: var(--ink); color: #fff; }
+    .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .fact { padding: 25px 20px; border-right: 1px solid rgba(255,255,255,.16); }
+    .fact:first-child { padding-left: 0; }
+    .fact:last-child { border: 0; }
+    .fact strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 17px; }
+    .fact span { color: #c7d1dc; font-size: 13px; }
+    section.content { padding: 100px 0; }
+    .section-heading { max-width: 670px; margin: 0 auto 45px; text-align: center; }
+    .section-heading .eyebrow { margin-bottom: 13px; }
+    h2 { font-size: clamp(34px, 4vw, 49px); line-height: 1.1; letter-spacing: -.05em; margin-bottom: 16px; }
+    .section-heading p:not(.eyebrow) { color: var(--muted); margin-bottom: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--white); border: 1.5px solid var(--ink); border-radius: 15px; padding: 28px; box-shadow: 4px 4px 0 var(--ink); }
+    .card-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1.5px solid var(--ink); border-radius: 14px; font-size: 25px; margin-bottom: 27px; }
+    .card:nth-child(1) .card-icon { background: var(--yellow); }
+    .card:nth-child(2) .card-icon { background: var(--blue); }
+    .card:nth-child(3) .card-icon { background: var(--green); }
+    .card h3 { font-size: 21px; letter-spacing: -.03em; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0; }
+    .schedule { background: #edf3e7; border-top: 1px solid #d9e5d1; border-bottom: 1px solid #d9e5d1; }
+    .schedule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+    .schedule-copy p:not(.eyebrow) { max-width: 480px; color: var(--muted); }
+    .schedule-copy .button { margin-top: 12px; }
+    .session { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; padding: 30px; box-shadow: 6px 6px 0 var(--ink); }
+    .session-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .session-top h3 { margin: 0; font-size: 22px; letter-spacing: -.04em; }
+    .pill { background: var(--green); border-radius: 30px; padding: 6px 11px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .session-row { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .session-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .session-row span { color: var(--muted); }
+    .session-row strong { font-weight: 700; }
+    .cta { padding: 100px 0; text-align: center; }
+    .cta-box { position: relative; overflow: hidden; padding: 65px 24px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 22px; }
+    .cta-box h2 { position: relative; max-width: 650px; margin: 0 auto 15px; }
+    .cta-box p { position: relative; color: #4e543e; margin: 0 auto 25px; max-width: 480px; }
+    .cta-box:before, .cta-box:after { content: "✳"; position: absolute; font-size: 100px; line-height: 1; opacity: .15; }
+    .cta-box:before { left: 5%; top: 20%; } .cta-box:after { right: 5%; bottom: 10%; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-copy { color: var(--muted); font-size: 12px; text-align: right; }
+    .footer-copy a { text-underline-offset: 3px; }
+    @media (max-width: 800px) {
+      .nav-links a:not(.button) { display: none; }
+      .hero { padding: 60px 0; }
+      .hero-grid, .schedule-grid { grid-template-columns: 1fr; gap: 35px; }
+      .visual { min-height: 400px; max-width: 500px; width: 100%; margin: auto; }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact { padding: 20px !important; border-bottom: 1px solid rgba(255,255,255,.16); }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(n+3) { border-bottom: 0; }
+      .cards { grid-template-columns: 1fr; }
+      section.content, .cta { padding: 70px 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .nav { height: 72px; }
+      .brand { font-size: 17px; }
+      .nav .button { padding: 11px 12px; font-size: 12px; }
+      h1 { font-size: 47px; }
+      .hero-copy { font-size: 16px; }
+      .visual { min-height: 340px; }
+      .visual-bg { inset: 10px; }
+      .robot { transform: scale(.85) rotate(5deg); }
+      .sticker.top { right: 0; top: 25px; }
+      .sticker.bottom { bottom: 25px; }
+      .spark.one { left: 25px; top: 40px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-copy { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little curiosity goes a long way. <span>Come build with us ✦</span></div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Little Sparks Robotics Club home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>little sparks<br>robotics club</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">The club</a>
+        <a href="#schedule">How it works</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#contact">Join the club <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Weekend robotics for ages 8–12</p>
+          <h1>Big ideas start with <span class="highlight">little sparks.</span></h1>
+          <p class="hero-copy">A playful place for curious kids to build robots, learn to code, and discover what they can dream up together.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Come build with us <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about">See what we do ↓</a>
+          </div>
+          <p class="hero-note"><strong>No experience needed.</strong> Just bring your imagination.</p>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="visual-bg"></div>
+          <span class="spark one">✳</span><span class="spark two">✦</span>
+          <div class="robot">
+            <div class="antenna"></div>
+            <div class="robot-head"><div class="face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div></div>
+            <div class="arm left"></div><div class="arm right"></div>
+            <div class="robot-body"></div>
+            <div class="leg left"></div><div class="leg right"></div>
+          </div>
+          <div class="sticker top">Made for curious minds <span>and busy hands!</span></div>
+          <div class="sticker bottom">Build. Code. Play. <span>Repeat every Saturday ↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="wrap facts-grid">
+        <div class="fact"><strong>Ages 8–12</strong><span>All skill levels welcome</span></div>
+        <div class="fact"><strong>Saturday mornings</strong><span>10:00 am–12:00 pm</span></div>
+        <div class="fact"><strong>Small groups</strong><span>More room to explore</span></div>
+        <div class="fact"><strong>All supplies included</strong><span>Just show up ready to play</span></div>
+      </div>
+    </div>
+
+    <section class="content" id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">More than just robots</p>
+          <h2>Make things. Make friends. Make mistakes.</h2>
+          <p>We believe the best learning happens when kids are having too much fun to notice they're learning.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚙</div>
+            <h3>Build something real</h3>
+            <p>Turn gears, sensors, and a whole lot of imagination into robots that move, react, and surprise.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <h3>Code through play</h3>
+            <p>Learn the basics of coding with hands-on challenges. No screens full of complicated stuff required.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✳</div>
+            <h3>Grow together</h3>
+            <p>Share ideas, solve problems, and cheer each other on in a friendly, encouraging space.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content schedule" id="schedule">
+      <div class="wrap schedule-grid">
+        <div class="schedule-copy">
+          <p class="eyebrow">Your new favorite Saturday</p>
+          <h2>A little structure. A lot of imagination.</h2>
+          <p>Each session mixes a friendly introduction with plenty of time to experiment. Our coaches are there to guide, not give away all the answers.</p>
+          <p>Join us at the Maplewood Community Workshop. All materials are provided, and beginners are always welcome.</p>
+          <a class="button" href="#contact">Ask about a spot <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="session">
+          <div class="session-top"><h3>A typical Saturday</h3><span class="pill">The fun kind of routine</span></div>
+          <div class="session-row"><span>10:00</span><strong>Say hello &amp; meet the challenge</strong></div>
+          <div class="session-row"><span>10:20</span><strong>Dream it up and start building</strong></div>
+          <div class="session-row"><span>11:10</span><strong>Code, test, tweak, repeat!</strong></div>
+          <div class="session-row"><span>11:45</span><strong>Show &amp; tell with the crew</strong></div>
+          <div class="session-row"><span>12:00</span><strong>High fives and home time</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap">
+        <div class="cta-box">
+          <p class="eyebrow">Ready, set, invent</p>
+          <h2>Let's make something amazing.</h2>
+          <p>Have a curious kid in mind? Drop us a note to ask about upcoming sessions, availability, and pricing.</p>
+          <a class="button dark" href="mailto:hello@littlesparks.example?subject=Tell%20me%20about%20robotics%20club">Email the club <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">✳</span><span>little sparks<br>robotics club</span></a>
+      <div class="footer-copy">Made for curious minds and big ideas.<br><a href="mailto:hello@littlesparks.example">hello@littlesparks.example</a> · Maplewood Community Workshop</div>
+    </div>
+  </footer>
+</body>
+</html>

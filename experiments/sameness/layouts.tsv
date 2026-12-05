@@ -1,0 +1,10 @@
+dentist	imagetop	Image-first hero: a wide full-width image band at the top of the first screen, with the headline and button stacked underneath it.
+metal	imagetop	Image-first hero: a wide full-width image band at the top of the first screen, with the headline and button stacked underneath it.
+bank	fullbleed	Full-bleed hero: one image fills the whole first screen edge to edge, with the headline and button laid over it.
+bakery	mosaic	Mosaic hero: the first screen is an uneven grid of three or more tiles of different sizes, with the headline in one tile and images or facts in the others.
+devtool	type	Type-only hero: no image or illustration in the first screen. Very large typography spanning the full width carries it.
+funeral	centered	Centered hero: headline, text and button centered on one axis, with nothing beside them. Any visual goes below.
+kids	mosaic	Mosaic hero: the first screen is an uneven grid of three or more tiles of different sizes, with the headline in one tile and images or facts in the others.
+farm	fullbleed	Full-bleed hero: one image fills the whole first screen edge to edge, with the headline and button laid over it.
+museum	type	Type-only hero: no image or illustration in the first screen. Very large typography spanning the full width carries it.
+law	centered	Centered hero: headline, text and button centered on one axis, with nothing beside them. Any visual goes below.

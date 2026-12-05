@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061a22">
+  <meta name="description" content="Descend into the extraordinary world of deep-sea creatures at the fictional Tidemark Museum.">
+  <title>Into the Deep — Tidemark Museum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #061a22;
+      --paper: #f1f0df;
+      --muted: #a9bbb8;
+      --mint: #c5f4d8;
+      --line: rgba(220, 245, 231, .2);
+      --sans: "DM Sans", Arial, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
+    .wrap { width: min(100% - 96px, 1420px); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      min-height: 780px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 72% 50%, rgba(39, 117, 119, .35), transparent 34%),
+        radial-gradient(ellipse at 93% 2%, rgba(25, 91, 99, .38), transparent 42%),
+        linear-gradient(135deg, #071b23 10%, #092d34 62%, #04181f);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(circle, rgba(215,255,237,.7) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(189,243,222,.55) 0 1px, transparent 1.5px);
+      background-size: 123px 137px, 187px 203px;
+      background-position: 16px 42px, 77px 93px;
+      mask-image: linear-gradient(to right, transparent 5%, #000 55%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 140px;
+      background: linear-gradient(transparent, rgba(3, 19, 25, .48));
+      pointer-events: none;
+    }
+    header {
+      position: relative;
+      z-index: 3;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--mint);
+      border-radius: 50%;
+      color: var(--mint);
+      font-size: 23px;
+      font-family: var(--serif);
+      font-style: italic;
+    }
+    nav { display: flex; align-items: center; gap: 35px; }
+    nav a {
+      text-decoration: none;
+      color: #d2ded5;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    nav a:hover { color: white; }
+    .nav-button {
+      border: 1px solid rgba(224, 248, 232, .65);
+      padding: 13px 18px;
+      color: white;
+    }
+    .hero-main {
+      position: relative;
+      z-index: 1;
+      min-height: 575px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-copy { position: relative; z-index: 2; width: 58%; padding: 65px 0 75px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--mint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+    h1 {
+      margin: 25px 0 20px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(74px, 9vw, 138px);
+      line-height: .91;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--mint); font-weight: 500; }
+    .hero-copy > p {
+      max-width: 390px;
+      margin: 0 0 31px;
+      color: #c5d4cd;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 34px;
+      min-height: 54px;
+      padding: 0 20px;
+      background: var(--mint);
+      color: #092820;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: #e3ffeb; transform: translateY(-2px); }
+    .arrow { font-size: 18px; font-weight: 400; }
+    .jelly {
+      position: absolute;
+      z-index: 0;
+      width: min(54vw, 680px);
+      height: auto;
+      right: -3%;
+      top: 4%;
+      overflow: visible;
+      filter: drop-shadow(0 0 35px rgba(145, 255, 222, .18));
+    }
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      min-height: 104px;
+      gap: 24px;
+    }
+    .hero-meta { display: flex; gap: 65px; }
+    .meta-label, .small-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #8ca9a3;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .meta-value { font-size: 13px; font-weight: 600; }
+    .scroll-note {
+      color: #a4bbb3;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .scroll-note span { margin-left: 15px; color: var(--mint); font-size: 18px; }
+
+    .intro { background: #e9ecdf; color: #102e2e; padding: 108px 0 112px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 90px; }
+    .intro .eyebrow { color: #497b6d; align-self: start; padding-top: 12px; }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+    .intro h2 { max-width: 680px; margin: 0 0 25px; font-size: clamp(37px, 4vw, 57px); }
+    .intro h2 em { color: #648e7c; font-weight: 500; }
+    .intro p { max-width: 580px; color: #526b63; font-size: 15px; line-height: 1.85; }
+    .text-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #638779;
+      color: #153e35;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .text-link span { margin-left: 25px; }
+
+    .discover { padding: 105px 0 115px; background: #071e25; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+    .section-heading h2 { margin: 17px 0 0; font-size: clamp(36px, 4vw, 53px); }
+    .section-heading p { max-width: 270px; margin: 0; color: #9db3ac; font-size: 13px; line-height: 1.7; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { min-width: 0; }
+    .card-art {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(110, 202, 177, .19), transparent 42%),
+        linear-gradient(145deg, #123b40, #0a282e);
+    }
+    .card-art svg { width: 70%; height: 80%; filter: drop-shadow(0 0 14px rgba(153, 241, 210, .22)); }
+    .card-number { position: absolute; top: 19px; left: 20px; color: #b8d1c5; font-size: 10px; letter-spacing: .1em; }
+    .card-body { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .card-body h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 23px; font-weight: 500; }
+    .card-body p { margin: 0; color: #9cb1aa; font-size: 13px; line-height: 1.7; }
+
+    .visit { background: #c6ead5; color: #0b3029; padding: 73px 0; }
+    .visit-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+    .visit .eyebrow { color: #487a66; }
+    .visit h2 { margin: 16px 0 10px; font-size: clamp(38px, 4vw, 55px); }
+    .visit p { margin: 0; color: #4b7060; font-size: 14px; line-height: 1.7; }
+    .visit .button { background: #103c32; color: #e5f7e9; flex-shrink: 0; }
+    .visit .button:hover { background: #205547; }
+    footer { padding: 35px 0; background: #04171d; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    footer p { color: #829b93; font-size: 11px; line-height: 1.6; }
+    footer a { color: #bad2c8; font-size: 11px; text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 1420px); }
+      header { height: 78px; }
+      nav { gap: 16px; }
+      nav a:not(.nav-button) { display: none; }
+      .nav-button { padding: 11px 13px; }
+      .hero { min-height: 0; }
+      .hero-main { min-height: 680px; align-items: flex-start; }
+      .hero-copy { width: 100%; padding-top: 70px; }
+      h1 { font-size: clamp(70px, 16vw, 110px); }
+      .hero-copy > p { max-width: 310px; }
+      .jelly { width: 100%; max-width: 540px; right: -22%; top: 38%; opacity: .8; }
+      .hero-bottom { padding: 23px 0; align-items: flex-start; }
+      .hero-meta { gap: 26px; flex-wrap: wrap; }
+      .scroll-note { display: none; }
+      .intro { padding: 78px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+      .discover { padding: 78px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; gap: 25px; }
+      .card-art { height: 250px; }
+      .visit-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <header>
+          <a class="brand" href="#" aria-label="Tidemark Museum home">
+            <span class="brand-mark" aria-hidden="true">t</span>
+            <span>TIDEMARK<br>MUSEUM</span>
+          </a>
+          <nav aria-label="Main navigation">
+            <a href="#exhibition">The exhibition</a>
+            <a href="#creatures">Meet the creatures</a>
+            <a href="#visit">Plan your visit</a>
+            <a class="nav-button" href="#visit">Visit information ↗</a>
+          </nav>
+        </header>
+
+        <div class="hero-main">
+          <div class="hero-copy">
+            <div class="eyebrow">A journey beyond the light</div>
+            <h1 id="hero-title">Into<br>the <em>deep.</em></h1>
+            <p>Far below the surface, another world awaits. Meet the extraordinary creatures that make the darkness glow.</p>
+            <a class="button" href="#exhibition">Explore the exhibition <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+
+          <svg class="jelly" viewBox="0 0 640 650" aria-hidden="true">
+            <defs>
+              <radialGradient id="bell" cx="50%" cy="35%" r="65%">
+                <stop offset="0" stop-color="#d8ffed" stop-opacity=".9"/>
+                <stop offset=".35" stop-color="#8cdcc8" stop-opacity=".5"/>
+                <stop offset=".8" stop-color="#74d7c3" stop-opacity=".16"/>
+                <stop offset="1" stop-color="#d6ffeb" stop-opacity=".65"/>
+              </radialGradient>
+              <linearGradient id="tentacle" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#b8f9df" stop-opacity=".75"/>
+                <stop offset="1" stop-color="#8ce0cf" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-12 320 270)">
+              <path d="M155 249 C164 74 463 42 493 238 C494 267 468 280 446 259 C429 283 408 280 391 258 C371 284 350 282 333 261 C314 284 293 284 277 261 C258 284 236 282 221 260 C201 281 175 277 155 249Z" fill="url(#bell)" stroke="#bdf9df" stroke-opacity=".75" stroke-width="2"/>
+              <path d="M168 236 C235 253 396 252 480 231" fill="none" stroke="#d8ffec" stroke-opacity=".6" stroke-width="2"/>
+              <path d="M196 238 Q220 112 317 91 M240 242 Q254 130 317 91 M289 244 Q298 137 317 91 M345 244 Q339 139 317 91 M397 240 Q374 130 317 91 M445 235 Q410 111 317 91" fill="none" stroke="#d4ffed" stroke-opacity=".28" stroke-width="1.5"/>
+              <g fill="none" stroke="url(#tentacle)" stroke-linecap="round">
+                <path d="M205 265 C164 370 269 410 210 620 M245 268 C216 365 318 410 268 635 M292 268 C331 350 252 456 337 641 M338 268 C385 360 300 440 392 624 M387 266 C446 363 373 430 458 606 M439 261 C497 360 450 424 517 570" stroke-width="2"/>
+                <path d="M270 264 C234 340 301 360 278 445 C267 491 299 529 314 573 M350 265 C387 325 350 361 375 412 C400 464 382 504 420 558" stroke-width="5" opacity=".55"/>
+                <path d="M302 257 C277 308 308 334 290 382 C280 410 310 439 320 466 M333 258 C355 309 333 335 356 382 C372 414 350 442 379 475" stroke-width="13" opacity=".25"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-meta">
+            <div><span class="meta-label">On view</span><span class="meta-value">12 March — 20 September 2027</span></div>
+            <div><span class="meta-label">Location</span><span class="meta-value">Ocean Gallery · Level 2</span></div>
+          </div>
+          <div class="scroll-note">Dive a little deeper <span aria-hidden="true">↓</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro" id="exhibition">
+      <div class="wrap intro-grid">
+        <div class="eyebrow">The exhibition</div>
+        <div>
+          <h2>There’s more to the ocean than <em>meets the eye.</em></h2>
+          <p>Beyond the reach of sunlight lies the largest habitat on Earth—and one of its least explored. Descend through the ocean’s layers to discover the ingenious, otherworldly life that thrives in the deep.</p>
+          <p>Through immersive environments, remarkable specimens, and stories from the scientists exploring our blue planet, see the darkness in a whole new light.</p>
+          <a class="text-link" href="#creatures">Meet your deep-sea neighbours <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="discover" id="creatures">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Life in the deep</div>
+            <h2>Strange. Brilliant. Alive.</h2>
+          </div>
+          <p>A glimpse of the remarkable adaptations waiting beneath the surface.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-art">
+              <span class="card-number">01 / 03</span>
+              <svg viewBox="0 0 300 180" aria-hidden="true">
+                <g fill="none" stroke="#b5efd5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M65 92 C89 48 165 37 220 70 L254 50 L245 87 L258 115 L222 105 C171 138 94 135 65 92Z" fill="#79bfa9" fill-opacity=".22" stroke-width="2"/>
+                  <circle cx="103" cy="83" r="7" fill="#d8ffec"/>
+                  <path d="M77 106 Q108 119 130 105 M130 53 Q120 31 145 24 Q160 20 164 31" stroke-width="2"/>
+                  <circle cx="165" cy="31" r="5" fill="#d8ffec"/>
+                  <path d="M157 58 L167 110 M178 59 L188 108 M199 66 L207 101" opacity=".45"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body"><h3>Anglerfish</h3><p>A living lure lights the way—and brings dinner closer—in the deep dark.</p></div>
+          </article>
+          <article class="card">
+            <div class="card-art">
+              <span class="card-number">02 / 03</span>
+              <svg viewBox="0 0 300 180" aria-hidden="true">
+                <g fill="none" stroke="#b5efd5" stroke-linecap="round">
+                  <path d="M92 76 Q150 15 208 76 Q150 94 92 76Z" fill="#a8ead2" fill-opacity=".25" stroke-width="2"/>
+                  <path d="M104 80 C86 110 119 120 101 164 M121 82 C112 115 143 123 129 170 M142 84 C149 114 128 137 153 172 M160 84 C176 112 154 136 183 170 M180 82 C196 109 180 130 207 160 M195 80 C218 103 208 126 230 147" stroke-width="2"/>
+                  <path d="M113 73 Q126 43 150 35 Q174 43 187 73 M135 76 Q139 48 150 35 Q161 48 165 76" opacity=".5"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body"><h3>Deep-sea jelly</h3><p>Delicate and drifting, these gelatinous animals are built for a life suspended.</p></div>
+          </article>
+          <article class="card">
+            <div class="card-art">
+              <span class="card-number">03 / 03</span>
+              <svg viewBox="0 0 300 180" aria-hidden="true">
+                <g fill="none" stroke="#b5efd5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M70 108 C93 71 126 59 157 70 C193 82 204 119 240 101 C223 128 201 135 176 120 C142 145 103 138 70 108Z" fill="#8acdb4" fill-opacity=".2" stroke-width="2"/>
+                  <circle cx="104" cy="103" r="5" fill="#d8ffec"/>
+                  <path d="M120 124 Q152 108 176 120 M139 75 Q149 58 164 56 M159 71 L172 55" opacity=".7"/>
+                  <circle cx="136" cy="92" r="2" fill="#d8ffec"/><circle cx="151" cy="95" r="2" fill="#d8ffec"/><circle cx="166" cy="99" r="2" fill="#d8ffec"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body"><h3>Gulper eel</h3><p>An extraordinary mouth helps this elusive hunter make the most of every meal.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-inner">
+        <div>
+          <div class="eyebrow">Your journey starts here</div>
+          <h2>Ready to dive in?</h2>
+          <p>12 March — 20 September 2027 · Ocean Gallery, Level 2<br>Open Tuesday–Sunday, 10am–5pm · All ages welcome</p>
+        </div>
+        <a class="button" href="mailto:hello@tidemark.example?subject=Into%20the%20Deep%20visit%20enquiry">Enquire about a visit <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#" aria-label="Tidemark Museum home"><span class="brand-mark" aria-hidden="true">t</span><span>TIDEMARK<br>MUSEUM</span></a>
+      <p>An imaginary museum for the curious. Dive deeper, look closer.</p>
+      <a href="#hero-title">Back to the surface ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

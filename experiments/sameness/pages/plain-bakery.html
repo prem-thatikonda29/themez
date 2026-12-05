@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta name="description" content="Slow-fermented sourdough, good coffee, and a warm welcome at Little Hearth Bakery.">
+  <title>Little Hearth Bakery — Good bread, close to home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f1e7;
+      --cream: #e9e3d4;
+      --ink: #272b20;
+      --muted: #62665a;
+      --green: #3f523b;
+      --orange: #d76a3f;
+      --line: rgba(39, 43, 32, .2);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(1360px, calc(100% - 96px)); margin: auto; }
+    .announcement { padding: 10px 20px; text-align: center; background: var(--green); color: #fffdf5; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -.05em; white-space: nowrap; }
+    .brand-mark { width: 35px; height: 35px; color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 600; }
+    .nav-links a:not(.nav-button):hover { color: var(--orange); }
+    .nav-button { border: 1px solid var(--ink); padding: 13px 19px; transition: background .2s, color .2s; }
+    .nav-button:hover { background: var(--ink); color: var(--paper); }
+    .hero { display: grid; grid-template-columns: .95fr 1.05fr; min-height: 630px; }
+    .hero-copy { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 76px 10% 80px 0; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin-bottom: 25px; font-family: var(--serif); font-size: clamp(60px, 6.8vw, 104px); line-height: .98; font-weight: 400; letter-spacing: -.065em; }
+    h1 em { color: var(--orange); font-weight: 400; }
+    .hero-copy > p:not(.eyebrow) { max-width: 390px; margin-bottom: 32px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 35px; padding: 18px 22px; background: var(--green); color: white; font-size: 12px; font-weight: 700; transition: background .2s; }
+    .button:hover { background: var(--ink); }
+    .button span { font-size: 17px; line-height: 1; }
+    .hero-image { position: relative; min-height: 560px; padding: 25px 0; }
+    .hero-image img { height: 100%; min-height: 510px; }
+    .image-note { position: absolute; right: 20px; bottom: 45px; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--paper); font-size: 11px; font-weight: 600; line-height: 1.5; }
+    .sun { font-size: 25px; color: var(--orange); }
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ticker-inner { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .ticker-inner span + span::before { content: "✳"; margin-right: 28px; color: var(--orange); }
+    .section { padding: 112px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+    .section-heading .eyebrow { margin-bottom: 15px; }
+    h2 { margin-bottom: 0; font-family: var(--serif); font-size: clamp(42px, 4.8vw, 68px); font-weight: 400; letter-spacing: -.055em; line-height: 1.03; }
+    .section-heading > p { max-width: 330px; margin-bottom: 4px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card-image { overflow: hidden; background: var(--cream); }
+    .card-image img { aspect-ratio: 1.18; transition: transform .4s; }
+    .card:hover img { transform: scale(1.035); }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 20px; }
+    .card h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 25px; font-weight: 500; letter-spacing: -.035em; }
+    .price { color: var(--green); font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .story { background: #e7e3d5; }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; }
+    .story-image { position: relative; }
+    .story-image img { aspect-ratio: 1.08; }
+    .story-label { position: absolute; left: -15px; bottom: -15px; width: 125px; height: 125px; display: grid; place-content: center; border-radius: 50%; background: var(--orange); color: white; text-align: center; font-family: var(--serif); font-size: 17px; line-height: 1.2; transform: rotate(-10deg); }
+    .story-copy h2 { max-width: 490px; margin-bottom: 25px; }
+    .story-copy p:not(.eyebrow) { max-width: 470px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .text-link { display: inline-block; margin-top: 15px; padding-bottom: 7px; border-bottom: 1px solid var(--ink); font-size: 12px; font-weight: 700; }
+    .visit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12%; }
+    .visit h2 { max-width: 580px; margin-bottom: 24px; }
+    .visit-intro { max-width: 440px; color: var(--muted); line-height: 1.75; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding-top: 20px; }
+    .details h3 { margin-bottom: 14px; color: var(--green); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .details p { font-size: 14px; line-height: 1.8; }
+    footer { background: var(--green); color: #f5f1e7; }
+    .footer-main { display: flex; justify-content: space-between; align-items: start; gap: 30px; padding: 55px 0; }
+    footer .brand-mark { color: #e4a17e; }
+    .footer-tagline { margin: 12px 0 0 45px; color: #d2d9c9; font-size: 13px; }
+    .footer-links { display: flex; gap: 28px; padding-top: 10px; font-size: 12px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0; border-top: 1px solid rgba(255,255,255,.2); color: #d2d9c9; font-size: 11px; }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 40px, 650px); }
+      .nav { min-height: 76px; }
+      .nav-links { gap: 15px; }
+      .nav-links a:not(.nav-button) { display: none; }
+      .nav-button { padding: 11px 13px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 70px 0 50px; }
+      .hero-image { min-height: 0; padding: 0 0 20px; }
+      .hero-image img { min-height: 0; height: auto; aspect-ratio: 1.15; }
+      .image-note { bottom: 35px; }
+      .ticker-inner { flex-wrap: wrap; justify-content: center; font-size: 9px; }
+      .ticker-inner span + span::before { margin-right: 15px; }
+      .section { padding: 75px 0; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; gap: 32px; }
+      .card-image img { aspect-ratio: 1.5; }
+      .story-grid, .visit-grid { grid-template-columns: 1fr; gap: 55px; }
+      .story-label { left: -10px; }
+      .footer-main { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 21px; }
+      .brand-mark { width: 30px; height: 30px; }
+      h1 { font-size: 58px; }
+      .ticker-inner span:last-child { display: none; }
+      .details { grid-template-columns: 1fr; gap: 15px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little flour, a lot of heart &nbsp; ✳ &nbsp; Open Tuesday–Sunday</div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Little Hearth Bakery home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3C12 3 6 9.5 6 17.5V32h28V17.5C34 9.5 28 3 20 3Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 24c3-1 4-3 5-6m1 6c3-1 4-3 5-6m1 6c3-1 4-3 5-6M11 32v4h18v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        little hearth
+      </a>
+      <div class="nav-links">
+        <a href="#bread">Our bread</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Find us</a>
+        <a class="nav-button" href="#visit">Come say hello ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Your neighbourhood bakery</p>
+          <h1 id="hero-title">Good bread,<br>close to <em>home.</em></h1>
+          <p>Slow mornings start here. We bake naturally leavened loaves, buttery little things, and a whole lot of joy, right around the corner.</p>
+          <a class="button" href="#bread">See what’s baking <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Rustic sourdough loaves fresh from the bakery">
+          <div class="image-note"><span class="sun" aria-hidden="true">✳</span><span>Baked fresh<br>every morning</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker" aria-label="Our baking principles">
+      <div class="ticker-inner wrap">
+        <span>Made by hand</span><span>Slow fermented</span><span>Always from scratch</span><span>Made for sharing</span>
+      </div>
+    </div>
+
+    <section class="section wrap" id="bread">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From our oven</p>
+          <h2>The daily good stuff.</h2>
+        </div>
+        <p>A few neighbourhood favourites, made fresh in small batches. Come early for the best pick.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Round sourdough loaf with a golden crust" loading="lazy"></div>
+          <div class="card-top"><h3>The Little Hearth</h3><span class="price">$9</span></div>
+          <p>Our signature country sourdough. Tangy, golden, and made for every table.</p>
+        </article>
+        <article class="card">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Golden, flaky croissants" loading="lazy"></div>
+          <div class="card-top"><h3>Butter Croissant</h3><span class="price">$5</span></div>
+          <p>Many delicate layers, plenty of butter, and a wonderfully messy first bite.</p>
+        </article>
+        <article class="card">
+          <div class="card-image"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Freshly baked rustic bread" loading="lazy"></div>
+          <div class="card-top"><h3>Seeded Country</h3><span class="price">$10</span></div>
+          <p>Our slow loaf with a generous coat of toasted seeds for a little extra crunch.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section story" id="story">
+      <div class="story-grid wrap">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A baker working with bread dough" loading="lazy">
+          <div class="story-label">Made with<br>care, always</div>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">A little about us</p>
+          <h2>Good things take their sweet time.</h2>
+          <p>Little Hearth began with a starter on a kitchen counter and a simple idea: every neighbourhood deserves really good bread.</p>
+          <p>Today, we still do things the slow way. Thoughtful ingredients, hands in the dough, and enough time for every loaf to become its best self. No shortcuts, just good bread and good people.</p>
+          <a class="text-link" href="#visit">Come meet your bakers &nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section visit wrap" id="visit">
+      <div class="visit-grid">
+        <div>
+          <p class="eyebrow">Come on in</p>
+          <h2>There’s always room at our table.</h2>
+          <p class="visit-intro">Follow the smell of fresh bread. Stay for a coffee, a pastry, and a little neighbourhood catch-up.</p>
+        </div>
+        <div class="details">
+          <div>
+            <h3>Find us</h3>
+            <p>18 Willow Street<br>Brooklyn, NY 11201</p>
+            <a class="text-link" href="https://maps.google.com/?q=18+Willow+Street+Brooklyn+NY+11201">Get directions &nbsp; ↗</a>
+          </div>
+          <div>
+            <h3>Opening hours</h3>
+            <p>Tuesday–Friday<br>7am–4pm</p>
+            <p>Saturday–Sunday<br>8am–3pm</p>
+            <p>Monday<br>Closed for a little rest</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div>
+          <a class="brand" href="#" aria-label="Little Hearth Bakery home">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3C12 3 6 9.5 6 17.5V32h28V17.5C34 9.5 28 3 20 3Z" stroke="currentColor" stroke-width="2"/><path d="M12 24c3-1 4-3 5-6m1 6c3-1 4-3 5-6m1 6c3-1 4-3 5-6M11 32v4h18v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            little hearth
+          </a>
+          <p class="footer-tagline">A little bakery with a lot of heart.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#bread">Our bread</a>
+          <a href="#story">Our story</a>
+          <a href="#visit">Visit us</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Little Hearth Bakery</span><span>Made with flour &amp; feeling.</span></div>
+    </div>
+  </footer>
+</body>
+</html>
